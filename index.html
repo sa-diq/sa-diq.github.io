@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
 
@@ -43,7 +43,7 @@
 
     <!-- ─── ABOUT ─────────────────────────────────────────────── -->
     <section id="about" class="section">
-      <div class="container section-grid">
+      <div class="container section-grid reveal">
         <div class="section-label">
           <span>01</span>
           <h2>About</h2>
@@ -66,11 +66,11 @@
     <!-- ─── PROJECTS ──────────────────────────────────────────── -->
     <section id="projects" class="section section-alt">
       <div class="container">
-        <div class="section-label">
+        <div class="section-label reveal">
           <span>02</span>
           <h2>Projects</h2>
         </div>
-        <div class="projects-grid">
+        <div class="projects-grid reveal-group">
 
           <!-- PROJECT 1 -->
           <article class="card">
@@ -141,7 +141,7 @@
 
     <!-- ─── SKILLS ────────────────────────────────────────────── -->
     <section id="skills" class="section">
-      <div class="container section-grid">
+      <div class="container section-grid reveal">
         <div class="section-label">
           <span>03</span>
           <h2>Skills</h2>
@@ -185,7 +185,7 @@
 
     <!-- ─── EXPERIENCE ────────────────────────────────────────── -->
     <section id="experience" class="section section-alt">
-      <div class="container section-grid">
+      <div class="container section-grid reveal">
         <div class="section-label">
           <span>04</span>
           <h2>Experience</h2>
@@ -202,7 +202,7 @@
               <span class="exp-date">Month YYYY &ndash; Present</span>
             </div>
             <ul class="exp-bullets">
-              <!-- TODO: Add bullet points describing your responsibilities / achievements -->
+              <!-- TODO: Add bullet points -->
               <li>Led development of [something] that resulted in [outcome with metric].</li>
               <li>Built and deployed a machine learning model to [solve problem], improving [metric] by X%.</li>
               <li>Collaborated with cross-functional teams to [achievement].</li>
@@ -231,7 +231,7 @@
 
     <!-- ─── CONTACT ───────────────────────────────────────────── -->
     <section id="contact" class="section">
-      <div class="container contact-inner">
+      <div class="container contact-inner reveal">
         <div class="section-label">
           <span>05</span>
           <h2>Contact</h2>
@@ -259,13 +259,24 @@
   </footer>
 
   <script>
-    // Smooth-close mobile nav on link click
+    // Mobile nav
     const toggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
     toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
     navLinks.querySelectorAll('a').forEach(a =>
       a.addEventListener('click', () => navLinks.classList.remove('open'))
     );
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-group').forEach(el => observer.observe(el));
   </script>
 
 </body>
