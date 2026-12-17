@@ -13,7 +13,9 @@ Personal portfolio website built with plain HTML and CSS, hosted on Cloudflare P
 
 Shared styles live in `style.css` (Sadiq brand tokens as CSS custom properties); `script.js` draws the decorative cohort dot grid.
 
-Placeholders in `[square brackets]` are still to be filled in. `resume.pdf` must be added to the repo root for the CV buttons to work.
+Placeholders in `[square brackets]` are still to be filled in.
+
+The "Download CV" buttons are commented out until a CV is ready. To bring them back, add `resume.pdf` to the repo root and uncomment the blocks marked `CV hidden` in each page (the nav link in all four pages, and the CV box near the end of `index.html`).
 
 ## Previewing changes
 
