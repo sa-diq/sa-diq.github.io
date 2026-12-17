@@ -152,6 +152,18 @@ a:hover { color: var(--ink-muted); }
   align-items: center;
   justify-content: center;
 }
+.portrait {
+  flex: 0 1 340px;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--slot);
+}
 .rule-top { border-top: 1px solid var(--line); }
 .rule-top-ink { border-top: 1px solid var(--ink); }
 
