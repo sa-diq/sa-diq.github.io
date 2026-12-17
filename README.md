@@ -1,8 +1,8 @@
 # Sadiq Balogun — Portfolio
 
-Personal portfolio website built with plain HTML and CSS, hosted on GitHub Pages.
+Personal portfolio website built with plain HTML and CSS, hosted on Cloudflare Pages.
 
-**Live site:** [sa-diq.github.io](https://sa-diq.github.io)
+**Live site:** [sbalogun.com](https://sbalogun.com)
 
 ## Pages
 
@@ -15,6 +15,10 @@ Shared styles live in `style.css` (Sadiq brand tokens as CSS custom properties);
 
 Placeholders in `[square brackets]` are still to be filled in. `resume.pdf` must be added to the repo root for the CV buttons to work.
 
+## Previewing changes
+
+Push to any branch other than `main` and Cloudflare Pages builds a preview at `<branch>.sbalogun.pages.dev` (the branch name is shortened and lower-cased; the exact link is shown in the Cloudflare dashboard and on the pull request). Merge into `main` to publish.
+
 ## Running locally
 
 No build tools or dependencies needed. Just open `index.html` in your browser.
@@ -23,4 +27,4 @@ No build tools or dependencies needed. Just open `index.html` in your browser.
 
 - HTML5 & CSS3 (no frameworks)
 - Instrument Serif, Instrument Sans and IBM Plex Mono via Google Fonts
-- Hosted on [GitHub Pages](https://pages.github.com)
+- Hosted on [Cloudflare Pages](https://pages.cloudflare.com): `main` deploys to sbalogun.com; every other branch gets a preview link
