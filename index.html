@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sadiq Balogun | Data Scientist</title>
+  <meta name="description" content="Sadiq Balogun, data scientist in Swansea, Wales. New site coming soon." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
@@ -11,251 +12,37 @@
 </head>
 <body>
 
+  <!-- Holding page while the full site is built on a preview branch.
+       Launching the full site replaces this file. -->
+
   <header class="site-header">
     <nav class="nav" aria-label="Main">
-      <a href="index.html" class="nav-logo">Sadiq Balogun</a>
-      <div class="nav-links">
-        <a href="index.html" aria-current="page">About</a>
-        <a href="work.html">Work</a>
-        <a href="contact.html">Contact</a>
-        <a href="resume.pdf" class="btn">Download CV</a>
-      </div>
+      <a href="/" class="nav-logo">Sadiq Balogun</a>
     </nav>
   </header>
 
-  <main class="container">
-
-    <!-- ─── HERO ─────────────────────────────────────────────── -->
-    <section class="hero" aria-labelledby="hero-h">
-      <div class="hero-copy stack">
-        <p class="label">Sadiq Balogun / Swansea, Wales</p>
-        <h1 id="hero-h" class="display-xl">Data scientist building NLP and machine learning systems for health and care, with <em>evaluation</em> you can see.</h1>
-        <p class="body-l">Currently a Data Scientist in Population Data Science at Swansea University, working with health and social care data inside a trusted research environment. [One or two more sentences: what you care about in this work, and the problems you want to solve next.]</p>
-        <p class="small muted">[Availability line, optional: for example, open to selected consulting work]</p>
-        <div class="link-row">
-          <a href="#work" class="medium">See selected work</a>
-          <a href="#experience">Experience</a>
-          <a href="contact.html">Contact</a>
-        </div>
-      </div>
-      <!-- TODO: replace with <img src="portrait.jpg" alt="Sadiq Balogun" class="picture-slot" style="object-fit:cover"> -->
-      <div class="picture-slot label">Portrait photo</div>
+  <main class="container contact" style="min-height: calc(100vh - 160px)">
+    <section class="contact-copy stack" aria-labelledby="soon-h">
+      <p class="label label--dot"><span class="dot" aria-hidden="true"></span>Coming soon</p>
+      <h1 id="soon-h" class="display-xl">A new site is on its way.</h1>
+      <p class="body-l">I'm a data scientist in Swansea, Wales, building NLP and machine learning systems for health and care. The full site, with case studies and evaluation results, is being built now.</p>
+      <dl class="contact-list">
+        <div><dt class="label">Email</dt><dd><a href="mailto:sadiq@sbalogun.com" class="contact-email">sadiq@sbalogun.com</a></dd></div>
+        <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sadiq-balogun" class="u" rel="noopener">linkedin.com/in/sadiq-balogun</a></dd></div>
+        <div><dt class="label">GitHub</dt><dd><a href="https://github.com/sa-diq" class="u" rel="noopener">github.com/sa-diq</a></dd></div>
+      </dl>
     </section>
-
-    <!-- ─── FOCUS ────────────────────────────────────────────── -->
-    <section class="focus" aria-label="Focus">
-      <div>
-        <p class="focus-title">NLP for health and care text</p>
-        <p class="small muted">[One line on the kinds of text and tasks]</p>
-      </div>
-      <div>
-        <p class="focus-title">Evaluation you can see</p>
-        <p class="small muted">[One line on how you test models before they are used]</p>
-      </div>
-      <div>
-        <p class="focus-title">Working with governed data</p>
-        <p class="small muted">Records inside the SAIL Databank trusted research environment</p>
-      </div>
-    </section>
-
-    <!-- ─── FLAGSHIP DEMO ────────────────────────────────────── -->
-    <section aria-labelledby="demo-h" style="padding-top: 64px">
-      <div class="card panel demo">
-        <div class="demo-main stack">
-          <p class="label">Flagship demo</p>
-          <h2 id="demo-h" class="heading">[Flagship demo title]</h2>
-          <p>[One sentence: what the demo does, and who would use its output.]</p>
-          <div class="placeholder">
-            <p class="label">[Interactive demo]</p>
-            <p class="small muted" style="max-width: 380px">The visitor tries the model here, on synthetic or public data.</p>
-          </div>
-        </div>
-        <div class="demo-side stack">
-          <p class="label label--ink">Evaluation</p>
-          <dl class="metrics">
-            <div><dt>Test set</dt><dd>[n], frozen [date]</dd></div>
-            <div><dt>Primary metric</dt><dd>[value, 95% CI]</dd></div>
-            <div><dt>Baseline</dt><dd>[value]</dd></div>
-            <div><dt>Cost per request</dt><dd>[£]</dd></div>
-            <div><dt>p95 latency</dt><dd>[ms]</dd></div>
-          </dl>
-          <a href="case-study.html#failures" class="link link--plain">Known failure cases</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── SELECTED WORK ────────────────────────────────────── -->
-    <section id="work" class="stack" aria-labelledby="work-h" style="padding-top: 96px; gap: 32px">
-      <div class="section-head">
-        <div class="stack" style="gap: 8px">
-          <p class="label">Selected work</p>
-          <h2 id="work-h" class="display-l">Case studies</h2>
-        </div>
-        <a href="work.html" class="link">View all work</a>
-      </div>
-      <div class="grid grid--320">
-
-        <article class="card case-card" aria-labelledby="c1-h">
-          <p class="label label--dot"><span class="dot" aria-hidden="true"></span>01 / [Health and care]</p>
-          <h3 id="c1-h" class="heading">[Project title]</h3>
-          <dl class="facts">
-            <div><dt class="label">Problem</dt><dd>[The decision this supports, and for whom]</dd></div>
-            <div><dt class="label">Approach</dt><dd>[Method in one line]</dd></div>
-            <div><dt class="label">Evaluation</dt><dd>[Primary metric, 95% CI, against baseline]</dd></div>
-            <div><dt class="label">Outcome</dt><dd>[What changed as a result]</dd></div>
-            <div><dt class="label">Stack</dt><dd>[Tools]</dd></div>
-          </dl>
-          <a href="case-study.html" class="link">Read the case study</a>
-        </article>
-
-        <article class="card case-card" aria-labelledby="c2-h">
-          <p class="label">02 / [Health and care]</p>
-          <h3 id="c2-h" class="heading">[Project title]</h3>
-          <dl class="facts">
-            <div><dt class="label">Problem</dt><dd>[The decision this supports, and for whom]</dd></div>
-            <div><dt class="label">Approach</dt><dd>[Method in one line]</dd></div>
-            <div><dt class="label">Evaluation</dt><dd>[Primary metric, 95% CI, against baseline]</dd></div>
-            <div><dt class="label">Outcome</dt><dd>[What changed as a result]</dd></div>
-            <div><dt class="label">Stack</dt><dd>[Tools]</dd></div>
-          </dl>
-          <a href="case-study.html" class="link">Read the case study</a>
-        </article>
-
-        <article class="card case-card" aria-labelledby="c3-h">
-          <p class="label">03 / [Financial services]</p>
-          <h3 id="c3-h" class="heading">[Project title]</h3>
-          <dl class="facts">
-            <div><dt class="label">Problem</dt><dd>[The decision this supports, and for whom]</dd></div>
-            <div><dt class="label">Approach</dt><dd>[Method in one line]</dd></div>
-            <div><dt class="label">Evaluation</dt><dd>[Primary metric, 95% CI, against baseline]</dd></div>
-            <div><dt class="label">Outcome</dt><dd>[What changed as a result]</dd></div>
-            <div><dt class="label">Stack</dt><dd>[Tools]</dd></div>
-          </dl>
-          <a href="case-study.html" class="link">Read the case study</a>
-        </article>
-      </div>
-      <p class="small muted">Work carried out inside SAIL is not shown here. Every project on this site uses public or synthetic data, under the licence stated on its page.</p>
-    </section>
-
-    <!-- ─── EXPERIENCE ───────────────────────────────────────── -->
-    <section id="experience" class="section" aria-labelledby="exp-h" style="margin-top: 96px">
-      <p class="label">01 / Experience</p>
-      <h2 id="exp-h" class="display-l">Experience</h2>
-      <ol class="timeline">
-        <li>
-          <p class="label when">June 2026 to present</p>
-          <div class="what stack">
-            <h3 class="heading">Data Scientist, Population Data Science</h3>
-            <p class="strong">Swansea University</p>
-            <p class="muted">HDR UK Big Data for Complex Disease programme</p>
-            <ul>
-              <li>[Outcome: what you did, with what data, and what changed]</li>
-              <li>[Outcome]</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="label when">[Start] to [end]</p>
-          <div class="what stack">
-            <h3 class="heading">[Role title]</h3>
-            <p class="strong">University of Leeds, Leeds Institute for Data Analytics (LIDA)</p>
-            <p class="muted">Children's social care and net zero research</p>
-            <ul>
-              <li>[Outcome]</li>
-              <li>[Outcome]</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="label when">[Start] to [end]</p>
-          <div class="what stack">
-            <h3 class="heading">Data Analyst</h3>
-            <p class="strong">Hugo Technologies</p>
-            <ul>
-              <li>[Outcome]</li>
-              <li>[Outcome]</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ─── SKILLS ───────────────────────────────────────────── -->
-    <section class="section" aria-labelledby="skills-h">
-      <p class="label">02 / Skills</p>
-      <h2 id="skills-h" class="display-l">Skills</h2>
-      <div class="grid grid--260">
-        <div class="card"><p class="strong">NLP and LLMs</p><p class="facts-line">[What you can do, in one line]</p><p class="mono">[Tools and methods]</p></div>
-        <div class="card"><p class="strong">Classical ML and statistics</p><p class="facts-line">[What you can do, in one line]</p><p class="mono">[Tools and methods]</p></div>
-        <div class="card"><p class="strong">Data engineering and MLOps</p><p class="facts-line">[What you can do, in one line]</p><p class="mono">[Tools and methods]</p></div>
-        <div class="card"><p class="strong">Governance</p><p class="facts-line">[Trusted research environments, de-identification, output checking]</p><p class="mono">[Tools and methods]</p></div>
-      </div>
-    </section>
-
-    <!-- ─── RESEARCH ─────────────────────────────────────────── -->
-    <section class="section" aria-labelledby="pubs-h">
-      <p class="label">03 / Research</p>
-      <h2 id="pubs-h" class="display-l">Research and publications</h2>
-      <article class="card" style="gap: 10px; max-width: 860px">
-        <p class="label">Peer reviewed / [Year]</p>
-        <h3 class="heading">[Paper title]</h3>
-        <p class="facts-line muted">[Authors]. <em>[Journal]</em>, [volume]([issue]), [pages].</p>
-        <p>[One sentence in plain English: what the paper found and why it matters.]</p>
-        <a href="#doi" class="link" style="align-self: flex-start">Read the paper (DOI)</a>
-      </article>
-    </section>
-
-    <!-- ─── EDUCATION ────────────────────────────────────────── -->
-    <section class="section" aria-labelledby="edu-h">
-      <p class="label">04 / Education</p>
-      <h2 id="edu-h" class="display-l">Education and certifications</h2>
-      <div class="two-col">
-        <div class="stack">
-          <p class="label label--ink" style="margin-bottom: 8px">Education</p>
-          <div class="record"><div><p class="strong">MSc Applied Data Science, Distinction</p><p class="muted">Teesside University</p></div><p class="mono">[Year]</p></div>
-          <div class="record"><div><p class="strong">BSc Agricultural and Environmental Engineering</p><p class="muted">Obafemi Awolowo University</p></div><p class="mono">[Year]</p></div>
-        </div>
-        <div class="stack">
-          <p class="label label--ink" style="margin-bottom: 8px">Certifications</p>
-          <div class="record"><div><p class="strong">AWS Certified Machine Learning Engineer, Associate</p><p class="muted">Amazon Web Services</p></div><p class="mono">[Year]</p></div>
-          <div class="record"><div><p class="strong">Power BI Data Analyst Associate</p><p class="muted">Microsoft</p></div><p class="mono">[Year]</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── MEMBERSHIPS ──────────────────────────────────────── -->
-    <section class="section" aria-labelledby="mem-h" style="gap: 16px">
-      <p class="label">05 / Memberships</p>
-      <h2 id="mem-h" class="display-l">Memberships</h2>
-      <div class="record record--ink" style="max-width: 860px"><p class="strong">British Computer Society (BCS)</p><p class="mono">[Membership grade]</p></div>
-    </section>
-
-    <!-- ─── CV CTA ───────────────────────────────────────────── -->
-    <section aria-labelledby="cta-h" style="padding: 48px 0 96px">
-      <div class="card panel cta">
-        <div class="cta-copy stack">
-          <h2 id="cta-h" class="display-l">The full record is in my CV</h2>
-          <p class="muted">[Two pages, updated month year.]</p>
-          <div class="cta-actions">
-            <a href="resume.pdf" class="btn btn--lg">Download CV (PDF)</a>
-            <a href="mailto:sadiq@sbalogun.com" class="u" style="padding: 12px 0">sadiq@sbalogun.com</a>
-          </div>
-        </div>
-        <div class="cohort" aria-hidden="true">
-          <div class="cohort-grid" data-rows="12" data-cx="16.5" data-cy="5.5" data-rx="5.4" data-ry="3.4"></div>
-        </div>
-      </div>
-    </section>
+    <div class="cohort" aria-hidden="true">
+      <div class="cohort-grid" data-rows="20" data-cx="7.5" data-cy="12.5" data-rx="5.6" data-ry="4.6"></div>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner label">
       <a href="mailto:sadiq@sbalogun.com" class="no-case">sadiq@sbalogun.com</a>
       <span class="footer-links">
-        <a href="#linkedin">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/sadiq-balogun" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sa-diq" rel="noopener">GitHub</a>
-        <a href="#how">How this site works</a>
-        <a href="#llms" class="no-case">/llms.txt</a>
       </span>
     </div>
   </footer>
