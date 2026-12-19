@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Work | Sadiq Balogun</title>
+  <meta name="description" content="Selected machine learning, AI and data engineering projects by Sadiq Balogun, each with its evaluation and limitations." />
+  <link rel="canonical" href="https://sbalogun.com/work.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sbalogun.com/work.html" />
+  <meta property="og:title" content="Work | Sadiq Balogun" />
+  <meta property="og:description" content="Selected machine learning, AI and data engineering projects by Sadiq Balogun, each with its evaluation and limitations." />
+  <meta property="og:image" content="https://sbalogun.com/portrait.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
@@ -15,77 +23,119 @@
     <nav class="nav" aria-label="Main">
       <a href="index.html" class="nav-logo">Sadiq Balogun</a>
       <div class="nav-links">
-        <a href="index.html">About</a>
+        <a href="index.html#services">Services</a>
         <a href="work.html" aria-current="page">Work</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html#approach">Approach</a>
+        <a href="index.html#about">About</a>
+        <a href="contact.html" class="btn">Discuss a project</a>
         <!-- CV hidden until resume.pdf is added. To restore, uncomment:
-        <a href="resume.pdf" class="btn">Download CV</a>
+        <a href="resume.pdf" class="btn btn--ghost">Download CV</a>
         -->
       </div>
     </nav>
   </header>
-
   <main class="container" style="padding-bottom: 96px">
 
     <section class="page-intro stack" aria-labelledby="work-h">
       <p class="label">Work</p>
       <h1 id="work-h" class="display-xl">Selected work</h1>
-      <p class="body-l">Each case study follows the same format: the problem, the approach, how it was evaluated, the outcome and the stack.</p>
+      <p class="body-l">Independent projects, each with its code public. Where a project makes a claim, the evaluation behind it and its limits are stated.</p>
     </section>
 
     <ol class="project-list" aria-label="Projects">
-      <li>
+      <li class="reveal">
         <div class="meta stack">
           <p class="label label--dot"><span class="dot" aria-hidden="true"></span>01 / Flagship</p>
-          <p class="label">[Health and care]</p>
+          <p class="label">Machine learning</p>
         </div>
         <div class="body stack">
-          <h2 class="heading">[Project title]</h2>
-          <p>[One sentence: what it does, for whom, and the headline result.]</p>
+          <h2 class="heading">EV charging demand forecasting</h2>
+          <p>An hourly, city-level forecast of charging demand across 15 cities, served by a FastAPI service in Docker. Validation error was 24% lower than a same-hour-yesterday baseline.</p>
+          <p class="mono small muted">XGBoost · Optuna · MLflow · FastAPI · Docker · GitHub Actions</p>
         </div>
-        <a href="case-study.html" class="link">Read the case study</a>
+        <div class="links-row link">
+          <a href="ev-demand-forecasting.html" class="arrow-link">Case study <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/sa-diq/ev-ml-project" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
       </li>
-      <li>
+      <li class="reveal">
         <div class="meta stack">
           <p class="label">02</p>
-          <p class="label">[Health and care]</p>
+          <p class="label">Data engineering</p>
         </div>
         <div class="body stack">
-          <h2 class="heading">[Project title]</h2>
-          <p>[One sentence: what it does, for whom, and the headline result.]</p>
+          <h2 class="heading">UK Sponsor Licence Tracker</h2>
+          <p>A scheduled pipeline that downloads the Home Office register of licensed visa sponsors, records additions and removals, and feeds a searchable dashboard. 159,611 records tracked across 293 automated updates.</p>
+          <p class="mono small muted">Python · pandas · SQLite · GitHub Actions · Streamlit</p>
         </div>
-        <a href="case-study.html" class="link">Read the case study</a>
+        <div class="links-row link">
+          <a href="https://uksponsorlist.streamlit.app/" class="arrow-link" rel="noopener">Dashboard <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/sa-diq/uktier2-sponsorlist" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
       </li>
-      <li>
+      <li class="reveal">
         <div class="meta stack">
           <p class="label">03</p>
-          <p class="label">[Financial services]</p>
+          <p class="label">AI &amp; data tools</p>
         </div>
         <div class="body stack">
-          <h2 class="heading">[Project title]</h2>
-          <p>[One sentence: what it does, for whom, and the headline result.]</p>
+          <h2 class="heading">Q-P Plot Digitiser</h2>
+          <p>A research tool, built with the University of Leeds School of Earth &amp; Environment and LIDA, that turns published rock strength plots into a shared PostgreSQL database. Users can query it in plain English through an LLM restricted to read-only SQL.</p>
+          <p class="mono small muted">Python · Streamlit · PostgreSQL · LLM API</p>
         </div>
-        <a href="case-study.html" class="link">Read the case study</a>
+        <div class="links-row link">
+          <a href="https://qp-digitiser.streamlit.app/" class="arrow-link" rel="noopener">Live tool <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/sa-diq/rock-strength" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="meta stack">
+          <p class="label inline-dot"><span class="dot dot--open" aria-hidden="true"></span>04 / In progress</p>
+          <p class="label">AI &amp; LLM evaluation</p>
+        </div>
+        <div class="body stack">
+          <h2 class="heading">FPL assistant: checkable AI answers</h2>
+          <p>Compares a general-purpose chatbot against simple data-driven baselines on a question with a verifiable answer: will a Fantasy Premier League player start? Metrics, sample sizes and random seeds were fixed in code before the first gameweek was scored. No results yet.</p>
+          <p class="mono small muted">Python · uv · pytest · GitHub Actions</p>
+        </div>
+        <div class="links-row link">
+          <a href="https://github.com/sa-diq/fpl-assistant" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </li>
+      <li class="reveal">
+        <div class="meta stack">
+          <p class="label">05</p>
+          <p class="label">Data science</p>
+        </div>
+        <div class="body stack">
+          <h2 class="heading">Customer segmentation</h2>
+          <p>Segmentation of customers by gender, age, annual income and spending score to find distinct groups for targeted marketing, with an interactive app to explore the segments.</p>
+          <p class="mono small muted">Python · scikit-learn · Streamlit</p>
+        </div>
+        <div class="links-row link">
+          <a href="https://customers-segmentation.streamlit.app/" class="arrow-link" rel="noopener">App <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="https://github.com/sa-diq/customer-segmentation" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
       </li>
     </ol>
 
     <div class="card" style="margin-top: 48px; gap: 4px; max-width: 760px">
       <p class="strong">About the data on this site</p>
-      <p>Work carried out inside SAIL is not shown here. Every project uses public or synthetic data, under the licence stated on its page.</p>
+      <p>Work carried out in my employed role, inside the SAIL Databank, is not shown here. These projects use public or openly available data.</p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner label">
-      <a href="mailto:sadiq@sbalogun.com" class="no-case">sadiq@sbalogun.com</a>
+      <span class="no-case">© Sadiq Balogun</span>
       <span class="footer-links">
+        <a href="mailto:sadiq@sbalogun.com" class="no-case">sadiq@sbalogun.com</a>
         <a href="https://www.linkedin.com/in/sadiq-balogun" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sa-diq" rel="noopener">GitHub</a>
-        <a href="#how">How this site works</a>
-        <a href="#llms" class="no-case">/llms.txt</a>
       </span>
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>

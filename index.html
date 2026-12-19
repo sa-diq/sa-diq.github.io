@@ -1,13 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sadiq Balogun | Data Scientist</title>
+  <title>Sadiq Balogun | Data Scientist &amp; AI Engineer, Wales</title>
+  <meta name="description" content="Sadiq Balogun is a data scientist and AI engineer in Swansea, Wales, building machine learning systems, AI applications and data pipelines, each measured against a baseline." />
+  <link rel="canonical" href="https://sbalogun.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sbalogun.com/" />
+  <meta property="og:title" content="Sadiq Balogun | Data Scientist &amp; AI Engineer" />
+  <meta property="og:description" content="Machine learning systems, AI applications and data solutions, with evaluation you can check." />
+  <meta property="og:image" content="https://sbalogun.com/portrait.webp" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sadiq Balogun",
+    "jobTitle": "Data Scientist & AI Engineer",
+    "url": "https://sbalogun.com/",
+    "image": "https://sbalogun.com/portrait.webp",
+    "email": "mailto:sadiq@sbalogun.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Swansea", "addressRegion": "Wales", "addressCountry": "GB" },
+    "worksFor": { "@type": "CollegeOrUniversity", "name": "Swansea University" },
+    "sameAs": ["https://www.linkedin.com/in/sadiq-balogun", "https://github.com/sa-diq"]
+  }
+  </script>
 </head>
 <body>
 
@@ -15,11 +38,13 @@
     <nav class="nav" aria-label="Main">
       <a href="index.html" class="nav-logo">Sadiq Balogun</a>
       <div class="nav-links">
-        <a href="index.html" aria-current="page">About</a>
-        <a href="work.html">Work</a>
-        <a href="contact.html">Contact</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#approach">Approach</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn">Discuss a project</a>
         <!-- CV hidden until resume.pdf is added. To restore, uncomment:
-        <a href="resume.pdf" class="btn">Download CV</a>
+        <a href="resume.pdf" class="btn btn--ghost">Download CV</a>
         -->
       </div>
     </nav>
@@ -30,227 +55,473 @@
     <!-- ─── HERO ─────────────────────────────────────────────── -->
     <section class="hero" aria-labelledby="hero-h">
       <div class="hero-copy stack">
-        <p class="label">Sadiq Balogun / Swansea, Wales</p>
-        <h1 id="hero-h" class="display-xl">Data scientist building NLP and machine learning systems for health and care, with <em>evaluation</em> you can see.</h1>
-        <p class="body-l">Currently a Data Scientist in Population Data Science at Swansea University, working with health and social care data inside a trusted research environment. [One or two more sentences: what you care about in this work, and the problems you want to solve next.]</p>
-        <p class="small muted">[Availability line, optional: for example, open to selected consulting work]</p>
-        <div class="link-row">
-          <a href="#work" class="medium">See selected work</a>
-          <a href="#experience">Experience</a>
-          <a href="contact.html">Contact</a>
+        <p class="hero-role">Data Scientist &amp; AI Engineer <span class="muted">/ Swansea, Wales</span></p>
+        <h1 id="hero-h" class="display-xl">Building intelligent systems from complex data, with <em>results that matter</em>.</h1>
+        <p class="body-l">I design and develop machine learning systems, AI applications and data solutions that help businesses turn complex information into useful insights, automate processes and make better decisions.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn--lg">Explore selected work <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          <a href="#contact" class="arrow-link">Discuss a project <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         </div>
+        <p class="hero-intro small muted">Currently a Data Scientist in Population Data Science at Swansea University. Every project on this site is measured against a simple baseline, so you can see what the model actually adds.</p>
       </div>
-      <img src="portrait.webp" alt="Sadiq Balogun" class="portrait" width="863" height="1099" />
+      <img src="portrait.webp" alt="Sadiq Balogun" class="portrait" width="863" height="1099" fetchpriority="high" />
     </section>
 
-    <!-- ─── FOCUS ────────────────────────────────────────────── -->
-    <section class="focus" aria-label="Focus">
+    <!-- ─── EVIDENCE (verified figures only) ─────────────────── -->
+    <section class="proof reveal" aria-label="Results from selected projects">
       <div>
-        <p class="focus-title">NLP for health and care text</p>
-        <p class="small muted">[One line on the kinds of text and tasks]</p>
+        <p class="proof-figure">24%</p>
+        <p class="small">lower forecast error than a same-hour-yesterday baseline</p>
+        <a href="#flagship" class="label">EV demand forecasting</a>
       </div>
       <div>
-        <p class="focus-title">Evaluation you can see</p>
-        <p class="small muted">[One line on how you test models before they are used]</p>
+        <p class="proof-figure">159,611</p>
+        <p class="small">sponsor licence records kept current by an automated pipeline</p>
+        <a href="https://github.com/sa-diq/uktier2-sponsorlist" class="label" rel="noopener">UK Sponsor Licence Tracker</a>
       </div>
       <div>
-        <p class="focus-title">Working with governed data</p>
-        <p class="small muted">Records inside the SAIL Databank trusted research environment</p>
+        <p class="proof-figure proof-figure--text">Pre-registered</p>
+        <p class="small">evaluation: metrics and random seeds fixed in code before any results</p>
+        <a href="https://github.com/sa-diq/fpl-assistant" class="label" rel="noopener">FPL assistant, in progress</a>
       </div>
     </section>
 
-    <!-- ─── FLAGSHIP DEMO ────────────────────────────────────── -->
-    <section aria-labelledby="demo-h" style="padding-top: 64px">
-      <div class="card panel demo">
-        <div class="demo-main stack">
-          <p class="label">Flagship demo</p>
-          <h2 id="demo-h" class="heading">[Flagship demo title]</h2>
-          <p>[One sentence: what the demo does, and who would use its output.]</p>
-          <div class="placeholder">
-            <p class="label">[Interactive demo]</p>
-            <p class="small muted" style="max-width: 380px">The visitor tries the model here, on synthetic or public data.</p>
+    <!-- ─── SERVICES ─────────────────────────────────────────── -->
+    <section id="services" class="home-section" aria-labelledby="services-h">
+      <div class="section-intro reveal">
+        <p class="label">01 / Services</p>
+        <h2 id="services-h" class="display-l">What I can help with</h2>
+        <p class="body-l">Four kinds of work, each backed by a project you can inspect. I start from the decision your data needs to support, then build the simplest system that can be shown to support it.</p>
+      </div>
+
+      <div class="services">
+        <article class="service reveal" aria-labelledby="sv1">
+          <div class="service-head">
+            <p class="label">01</p>
+            <h3 id="sv1" class="heading">AI &amp; LLM solutions</h3>
+          </div>
+          <dl class="service-body">
+            <div><dt class="label">What I build</dt><dd>Assistants and natural-language interfaces over your own data, such as asking a database a question in plain English.</dd></div>
+            <div><dt class="label">The problem</dt><dd>AI answers are easy to produce and hard to trust. Without measurement, nobody knows when the system is wrong.</dd></div>
+            <div><dt class="label">Deliverables</dt><dd>A working prototype, guardrails on what it can do, and an evaluation against a baseline with its limits written down.</dd></div>
+            <p class="service-evidence"><span class="label">Evidence</span><a href="https://github.com/sa-diq/rock-strength" class="u" rel="noopener">Q-P Plot Digitiser (text to SQL)</a><a href="https://github.com/sa-diq/fpl-assistant" class="u" rel="noopener">FPL assistant (in progress)</a></p>
+          </dl>
+        </article>
+
+        <article class="service reveal" aria-labelledby="sv2">
+          <div class="service-head">
+            <p class="label">02</p>
+            <h3 id="sv2" class="heading">Machine learning &amp; predictive analytics</h3>
+          </div>
+          <dl class="service-body">
+            <div><dt class="label">What I build</dt><dd>Forecasting, classification and risk-scoring models, from feature pipeline to served prediction.</dd></div>
+            <div><dt class="label">The problem</dt><dd>Planning on last week's numbers or gut feel, when the data to anticipate demand or risk already exists.</dd></div>
+            <div><dt class="label">Deliverables</dt><dd>A trained model with a baseline comparison, tracked experiments, and an API or batch job your systems can call.</dd></div>
+            <p class="service-evidence"><span class="label">Evidence</span><a href="ev-demand-forecasting.html" class="u">EV charging demand forecasting</a><a href="https://github.com/sa-diq/customer-segmentation" class="u" rel="noopener">Customer segmentation</a></p>
+          </dl>
+        </article>
+
+        <article class="service reveal" aria-labelledby="sv3">
+          <div class="service-head">
+            <p class="label">03</p>
+            <h3 id="sv3" class="heading">Data science &amp; analytics</h3>
+          </div>
+          <dl class="service-body">
+            <div><dt class="label">What I build</dt><dd>Statistical analysis, segmentation and interactive dashboards that answer a specific question.</dd></div>
+            <div><dt class="label">The problem</dt><dd>Data is collected but not used, or reports describe what happened without saying what to do next.</dd></div>
+            <div><dt class="label">Deliverables</dt><dd>An analysis with its method and caveats, and a dashboard in Streamlit or Power BI that people can use without me.</dd></div>
+            <p class="service-evidence"><span class="label">Evidence</span><a href="https://github.com/sa-diq/uktier2-sponsorlist" class="u" rel="noopener">Sponsor Licence dashboard</a><a href="https://github.com/sa-diq/customer-segmentation" class="u" rel="noopener">Customer segmentation</a></p>
+          </dl>
+        </article>
+
+        <article class="service reveal" aria-labelledby="sv4">
+          <div class="service-head">
+            <p class="label">04</p>
+            <h3 id="sv4" class="heading">AI automation &amp; data workflows</h3>
+          </div>
+          <dl class="service-body">
+            <div><dt class="label">What I build</dt><dd>Scheduled pipelines that collect, check and publish data, and flag what changed, without anyone running them by hand.</dd></div>
+            <div><dt class="label">The problem</dt><dd>Repetitive manual data work, and pipelines that fail silently and feed wrong numbers downstream.</dd></div>
+            <div><dt class="label">Deliverables</dt><dd>An automated pipeline with validation checks on every run, a change log, and documentation for handover.</dd></div>
+            <p class="service-evidence"><span class="label">Evidence</span><a href="https://github.com/sa-diq/uktier2-sponsorlist" class="u" rel="noopener">Sponsor Licence Tracker pipeline</a><a href="https://github.com/sa-diq/fpl-assistant" class="u" rel="noopener">FPL data collector</a></p>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─── FLAGSHIP ─────────────────────────────────────────── -->
+    <section id="flagship" class="home-section" aria-labelledby="flag-h">
+      <div class="section-intro reveal">
+        <p class="label label--dot"><span class="dot" aria-hidden="true"></span>02 / Flagship project</p>
+        <h2 id="flag-h" class="display-l">City-scale EV charging demand forecasting</h2>
+        <p class="body-l">Charging demand spikes in the evening, and an operator who can see a spike coming can plan for it. This system turns raw station telemetry into an hourly, city-level demand forecast and serves it through an API.</p>
+      </div>
+
+      <div class="card panel flagship reveal">
+        <div class="flagship-main">
+          <figure class="stack" style="gap: 14px">
+            <p class="label label--ink">Pipeline</p>
+            <div class="flow" role="list" aria-label="Forecasting pipeline">
+              <span class="step" role="listitem">Station telemetry, 1.3M readings</span>
+              <svg class="flow-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="step" role="listitem">Features: cyclic time, 24h &amp; 168h lags</span>
+              <svg class="flow-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="step step--model" role="listitem">XGBoost, tuned with Optuna</span>
+              <svg class="flow-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span class="step" role="listitem">FastAPI service in Docker</span>
+            </div>
+            <figcaption class="small muted">Every training run is logged in MLflow; tests run on each push through GitHub Actions.</figcaption>
+          </figure>
+
+          <figure class="stack" style="gap: 12px">
+            <div class="section-head" style="align-items: baseline">
+              <p class="label label--ink">When demand peaks</p>
+              <div class="chart-legend"><span><i class="swatch swatch--peak"></i>Busiest four hours</span><span><i class="swatch"></i>Other hours</span></div>
+            </div>
+            <div class="chart" data-chart>
+              <svg viewBox="0 0 600 220" role="group" aria-label="Mean charger utilisation by hour of day, sample data">
+  <line class="axis" x1="34" x2="596" y1="188.0" y2="188.0"/>
+  <text class="tick" x="28" y="192.0" text-anchor="end">0%</text>
+  <line class="axis" x1="34" x2="596" y1="100.0" y2="100.0"/>
+  <text class="tick" x="28" y="104.0" text-anchor="end">25%</text>
+  <line class="axis" x1="34" x2="596" y1="12.0" y2="12.0"/>
+  <text class="tick" x="28" y="16.0" text-anchor="end">50%</text>
+  <g class="col" tabindex="0" data-tip="00:00 · 8.5%" aria-label="00:00, 8.5% of ports in use, 44 readings"><rect class="hit" x="34.0" y="12" width="23.4" height="176"/><rect class="bar" x="38.4" y="158.1" width="14.5" height="29.9" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="01:00 · 5.5%" aria-label="01:00, 5.5% of ports in use, 44 readings"><rect class="hit" x="57.4" y="12" width="23.4" height="176"/><rect class="bar" x="61.9" y="168.6" width="14.5" height="19.4" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="02:00 · 2.2%" aria-label="02:00, 2.2% of ports in use, 44 readings"><rect class="hit" x="80.8" y="12" width="23.4" height="176"/><rect class="bar" x="85.3" y="180.1" width="14.5" height="7.9" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="03:00 · 1.5%" aria-label="03:00, 1.5% of ports in use, 44 readings"><rect class="hit" x="104.2" y="12" width="23.4" height="176"/><rect class="bar" x="108.7" y="182.7" width="14.5" height="5.3" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="04:00 · 1.5%" aria-label="04:00, 1.5% of ports in use, 44 readings"><rect class="hit" x="127.7" y="12" width="23.4" height="176"/><rect class="bar" x="132.1" y="182.7" width="14.5" height="5.3" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="05:00 · 3.5%" aria-label="05:00, 3.5% of ports in use, 44 readings"><rect class="hit" x="151.1" y="12" width="23.4" height="176"/><rect class="bar" x="155.5" y="175.7" width="14.5" height="12.3" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="06:00 · 8.2%" aria-label="06:00, 8.2% of ports in use, 44 readings"><rect class="hit" x="174.5" y="12" width="23.4" height="176"/><rect class="bar" x="178.9" y="159.0" width="14.5" height="29.0" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="07:00 · 16.8%" aria-label="07:00, 16.8% of ports in use, 44 readings"><rect class="hit" x="197.9" y="12" width="23.4" height="176"/><rect class="bar" x="202.4" y="129.0" width="14.5" height="59.0" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="08:00 · 29.0%" aria-label="08:00, 29.0% of ports in use, 44 readings"><rect class="hit" x="221.3" y="12" width="23.4" height="176"/><rect class="bar" x="225.8" y="85.9" width="14.5" height="102.1" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="09:00 · 30.2%" aria-label="09:00, 30.2% of ports in use, 44 readings"><rect class="hit" x="244.8" y="12" width="23.4" height="176"/><rect class="bar" x="249.2" y="81.5" width="14.5" height="106.5" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="10:00 · 33.5%" aria-label="10:00, 33.5% of ports in use, 44 readings"><rect class="hit" x="268.2" y="12" width="23.4" height="176"/><rect class="bar" x="272.6" y="70.1" width="14.5" height="117.9" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="11:00 · 32.0%" aria-label="11:00, 32.0% of ports in use, 44 readings"><rect class="hit" x="291.6" y="12" width="23.4" height="176"/><rect class="bar" x="296.0" y="75.4" width="14.5" height="112.6" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="12:00 · 35.5%" aria-label="12:00, 35.5% of ports in use, 44 readings"><rect class="hit" x="315.0" y="12" width="23.4" height="176"/><rect class="bar" x="319.4" y="63.0" width="14.5" height="125.0" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="13:00 · 27.8%" aria-label="13:00, 27.8% of ports in use, 44 readings"><rect class="hit" x="338.4" y="12" width="23.4" height="176"/><rect class="bar" x="342.9" y="90.3" width="14.5" height="97.7" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="14:00 · 34.2%" aria-label="14:00, 34.2% of ports in use, 44 readings"><rect class="hit" x="361.8" y="12" width="23.4" height="176"/><rect class="bar" x="366.3" y="67.4" width="14.5" height="120.6" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="15:00 · 35.5%" aria-label="15:00, 35.5% of ports in use, 44 readings"><rect class="hit" x="385.2" y="12" width="23.4" height="176"/><rect class="bar" x="389.7" y="63.0" width="14.5" height="125.0" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="16:00 · 39.5%" aria-label="16:00, 39.5% of ports in use, 44 readings"><rect class="hit" x="408.7" y="12" width="23.4" height="176"/><rect class="bar bar--peak" x="413.1" y="49.0" width="14.5" height="139.0" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="17:00 · 42.5%" aria-label="17:00, 42.5% of ports in use, 44 readings"><rect class="hit" x="432.1" y="12" width="23.4" height="176"/><rect class="bar bar--peak" x="436.5" y="38.4" width="14.5" height="149.6" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="18:00 · 42.5%" aria-label="18:00, 42.5% of ports in use, 44 readings"><rect class="hit" x="455.5" y="12" width="23.4" height="176"/><rect class="bar bar--peak" x="459.9" y="38.4" width="14.5" height="149.6" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="19:00 · 37.0%" aria-label="19:00, 37.0% of ports in use, 44 readings"><rect class="hit" x="478.9" y="12" width="23.4" height="176"/><rect class="bar bar--peak" x="483.4" y="57.8" width="14.5" height="130.2" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="20:00 · 30.5%" aria-label="20:00, 30.5% of ports in use, 44 readings"><rect class="hit" x="502.3" y="12" width="23.4" height="176"/><rect class="bar" x="506.8" y="80.6" width="14.5" height="107.4" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="21:00 · 26.5%" aria-label="21:00, 26.5% of ports in use, 32 readings"><rect class="hit" x="525.8" y="12" width="23.4" height="176"/><rect class="bar" x="530.2" y="94.6" width="14.5" height="93.4" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="22:00 · 22.0%" aria-label="22:00, 22.0% of ports in use, 22 readings"><rect class="hit" x="549.2" y="12" width="23.4" height="176"/><rect class="bar" x="553.6" y="110.6" width="14.5" height="77.4" rx="1.5"/></g>
+  <g class="col" tabindex="0" data-tip="23:00 · 16.0%" aria-label="23:00, 16.0% of ports in use, 22 readings"><rect class="hit" x="572.6" y="12" width="23.4" height="176"/><rect class="bar" x="577.0" y="131.7" width="14.5" height="56.3" rx="1.5"/></g>
+  <text class="tick" x="45.7" y="206" text-anchor="middle">00</text>
+  <text class="tick" x="116.0" y="206" text-anchor="middle">03</text>
+  <text class="tick" x="186.2" y="206" text-anchor="middle">06</text>
+  <text class="tick" x="256.5" y="206" text-anchor="middle">09</text>
+  <text class="tick" x="326.7" y="206" text-anchor="middle">12</text>
+  <text class="tick" x="397.0" y="206" text-anchor="middle">15</text>
+  <text class="tick" x="467.2" y="206" text-anchor="middle">18</text>
+  <text class="tick" x="537.5" y="206" text-anchor="middle">21</text>
+</svg>
+              <div class="chart-tip" aria-hidden="true"></div>
+            </div>
+            <figcaption class="small muted">Share of charging ports in use, by hour of day. Real data from the project's public sample file: 11 Atlanta stations, 1–2 July 2025. Hover or tab through the bars for values.</figcaption>
+            <details class="data-table">
+              <summary>Show the data as a table</summary>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th scope="col">Hour</th><th scope="col" class="num">Ports in use</th><th scope="col" class="num">Readings</th></tr></thead>
+                  <tbody>
+<tr><th scope="row">00:00</th><td class="num">8.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">01:00</th><td class="num">5.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">02:00</th><td class="num">2.2%</td><td class="num">44</td></tr>
+<tr><th scope="row">03:00</th><td class="num">1.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">04:00</th><td class="num">1.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">05:00</th><td class="num">3.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">06:00</th><td class="num">8.2%</td><td class="num">44</td></tr>
+<tr><th scope="row">07:00</th><td class="num">16.8%</td><td class="num">44</td></tr>
+<tr><th scope="row">08:00</th><td class="num">29.0%</td><td class="num">44</td></tr>
+<tr><th scope="row">09:00</th><td class="num">30.2%</td><td class="num">44</td></tr>
+<tr><th scope="row">10:00</th><td class="num">33.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">11:00</th><td class="num">32.0%</td><td class="num">44</td></tr>
+<tr><th scope="row">12:00</th><td class="num">35.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">13:00</th><td class="num">27.8%</td><td class="num">44</td></tr>
+<tr><th scope="row">14:00</th><td class="num">34.2%</td><td class="num">44</td></tr>
+<tr><th scope="row">15:00</th><td class="num">35.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">16:00</th><td class="num">39.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">17:00</th><td class="num">42.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">18:00</th><td class="num">42.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">19:00</th><td class="num">37.0%</td><td class="num">44</td></tr>
+<tr><th scope="row">20:00</th><td class="num">30.5%</td><td class="num">44</td></tr>
+<tr><th scope="row">21:00</th><td class="num">26.5%</td><td class="num">32</td></tr>
+<tr><th scope="row">22:00</th><td class="num">22.0%</td><td class="num">22</td></tr>
+<tr><th scope="row">23:00</th><td class="num">16.0%</td><td class="num">22</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          </figure>
+        </div>
+
+        <div class="flagship-side">
+          <div class="stack" style="gap: 12px">
+            <p class="label label--ink">Evaluation</p>
+            <dl class="metrics">
+              <div><dt>Validation set</dt><dd>Nov 2025, 15 cities</dd></div>
+              <div><dt>Model RMSE</dt><dd>0.0539</dd></div>
+              <div><dt>Baseline RMSE</dt><dd>0.0711</dd></div>
+              <div><dt>Model MAE</dt><dd>0.0381</dd></div>
+              <div><dt>Error reduction</dt><dd>24%</dd></div>
+            </dl>
+          </div>
+
+          <div class="compare" aria-label="RMSE, lower is better">
+            <p class="small muted">RMSE, lower is better</p>
+            <div class="compare-row"><span>XGBoost</span><span class="compare-track"><span class="compare-fill compare-fill--model" style="display:block; width: 67.4%"></span></span><span class="compare-val">0.0539</span></div>
+            <div class="compare-row"><span>Baseline</span><span class="compare-track"><span class="compare-fill" style="display:block; width: 88.9%"></span></span><span class="compare-val">0.0711</span></div>
+            <p class="small muted">Baseline: predict the same hour yesterday, which a planner could do without any model.</p>
+          </div>
+
+          <div class="stack" style="gap: 8px">
+            <p class="label label--ink">Technical decisions</p>
+            <ul class="decisions">
+              <li><strong>Split by time, not at random.</strong> Train July to October, validate November, test December, so no future data leaks into training.</li>
+              <li><strong>Lags on the stitched history.</strong> The 24-hour and 168-hour lags are computed before splitting, so the first day of each split still has them.</li>
+              <li><strong>Built to run, not just to train.</strong> The model is served by FastAPI in Docker, so it runs the same way anywhere.</li>
+            </ul>
+          </div>
+
+          <p class="limit-note"><strong>Limitation.</strong> November was also used for early stopping, so 0.0539 is probably slightly optimistic. The held-out December test set has not been scored yet.</p>
+
+          <div class="links-row">
+            <a href="ev-demand-forecasting.html" class="arrow-link">Read the case study <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            <a href="https://github.com/sa-diq/ev-ml-project" class="arrow-link" rel="noopener">Code on GitHub <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           </div>
         </div>
-        <div class="demo-side stack">
-          <p class="label label--ink">Evaluation</p>
-          <dl class="metrics">
-            <div><dt>Test set</dt><dd>[n], frozen [date]</dd></div>
-            <div><dt>Primary metric</dt><dd>[value, 95% CI]</dd></div>
-            <div><dt>Baseline</dt><dd>[value]</dd></div>
-            <div><dt>Cost per request</dt><dd>[£]</dd></div>
-            <div><dt>p95 latency</dt><dd>[ms]</dd></div>
-          </dl>
-          <a href="case-study.html#failures" class="link link--plain">Known failure cases</a>
-        </div>
       </div>
     </section>
 
-    <!-- ─── SELECTED WORK ────────────────────────────────────── -->
-    <section id="work" class="stack" aria-labelledby="work-h" style="padding-top: 96px; gap: 32px">
-      <div class="section-head">
-        <div class="stack" style="gap: 8px">
-          <p class="label">Selected work</p>
+    <!-- ─── CASE STUDIES ─────────────────────────────────────── -->
+    <section id="work" class="home-section" aria-labelledby="work-h">
+      <div class="section-head reveal">
+        <div class="section-intro">
+          <p class="label">03 / Selected work</p>
           <h2 id="work-h" class="display-l">Case studies</h2>
         </div>
-        <a href="work.html" class="link">View all work</a>
+        <a href="work.html" class="arrow-link">View all work <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
+
       <div class="grid grid--320">
 
-        <article class="card case-card" aria-labelledby="c1-h">
-          <p class="label label--dot"><span class="dot" aria-hidden="true"></span>01 / [Health and care]</p>
-          <h3 id="c1-h" class="heading">[Project title]</h3>
-          <dl class="facts">
-            <div><dt class="label">Problem</dt><dd>[The decision this supports, and for whom]</dd></div>
-            <div><dt class="label">Approach</dt><dd>[Method in one line]</dd></div>
-            <div><dt class="label">Evaluation</dt><dd>[Primary metric, 95% CI, against baseline]</dd></div>
-            <div><dt class="label">Outcome</dt><dd>[What changed as a result]</dd></div>
-            <div><dt class="label">Stack</dt><dd>[Tools]</dd></div>
-          </dl>
-          <a href="case-study.html" class="link">Read the case study</a>
+        <article class="card case-card reveal" aria-labelledby="c1-h">
+          <div class="case-preview" aria-hidden="true">
+            <svg viewBox="0 0 320 180">
+              <line x1="16" x2="304" y1="150" y2="150" stroke="#DAD4C8"/>
+              <line x1="16" x2="304" y1="87" y2="87" stroke="#DAD4C8" stroke-dasharray="2 4"/>
+              <path d="M16.0 128.6 L28.5 136.1 L41.0 144.3 L53.6 146.2 L66.1 146.2 L78.6 141.2 L91.1 129.2 L103.7 107.8 L116.2 76.9 L128.7 73.8 L141.2 65.6 L153.7 69.4 L166.3 60.5 L178.8 80.1 L191.3 63.7 L203.8 60.5 L216.3 50.5 L228.9 42.9 L241.4 42.9 L253.9 56.8 L266.4 73.1 L279.0 83.1 L291.5 94.6 L304.0 109.7 L304 150 L16 150 Z" fill="#C08A2E" fill-opacity="0.12"/>
+              <path d="M16.0 128.6 L28.5 136.1 L41.0 144.3 L53.6 146.2 L66.1 146.2 L78.6 141.2 L91.1 129.2 L103.7 107.8 L116.2 76.9 L128.7 73.8 L141.2 65.6 L153.7 69.4 L166.3 60.5 L178.8 80.1 L191.3 63.7 L203.8 60.5 L216.3 50.5 L228.9 42.9 L241.4 42.9 L253.9 56.8 L266.4 73.1 L279.0 83.1 L291.5 94.6 L304.0 109.7" fill="none" stroke="#1C2A39" stroke-width="2" stroke-linejoin="round"/>
+              <text x="16" y="172" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470">00:00</text>
+              <text x="304" y="172" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470" text-anchor="end">23:00</text>
+              <text x="16" y="16" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470">PORTS IN USE, BY HOUR (SAMPLE)</text>
+            </svg>
+          </div>
+          <div class="case-content">
+            <p class="label label--dot"><span class="dot" aria-hidden="true"></span>Machine learning</p>
+            <h3 id="c1-h" class="heading">EV charging demand forecasting</h3>
+            <dl class="facts">
+              <div><dt class="label">Business challenge</dt><dd>Operators need to anticipate evening charging peaks rather than react to them.</dd></div>
+              <div><dt class="label">Solution</dt><dd>An hourly, city-level demand forecast served through a REST API.</dd></div>
+              <div><dt class="label">Technical approach</dt><dd>XGBoost on cyclic time features and 24h and 168h lags, tuned with Optuna.</dd></div>
+              <div><dt class="label">Validation</dt><dd>RMSE 0.0539 against 0.0711 for a same-hour-yesterday baseline, on the November validation month.</dd></div>
+              <div><dt class="label">Outcome</dt><dd>A containerised forecasting service with CI tests and tracked experiments.</dd></div>
+              <div><dt class="label">Stack</dt><dd class="mono">Python · XGBoost · Optuna · MLflow · FastAPI · Docker · GitHub Actions</dd></div>
+            </dl>
+            <div class="links-row">
+              <a href="ev-demand-forecasting.html" class="arrow-link">Read the case study <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            </div>
+          </div>
         </article>
 
-        <article class="card case-card" aria-labelledby="c2-h">
-          <p class="label">02 / [Health and care]</p>
-          <h3 id="c2-h" class="heading">[Project title]</h3>
-          <dl class="facts">
-            <div><dt class="label">Problem</dt><dd>[The decision this supports, and for whom]</dd></div>
-            <div><dt class="label">Approach</dt><dd>[Method in one line]</dd></div>
-            <div><dt class="label">Evaluation</dt><dd>[Primary metric, 95% CI, against baseline]</dd></div>
-            <div><dt class="label">Outcome</dt><dd>[What changed as a result]</dd></div>
-            <div><dt class="label">Stack</dt><dd>[Tools]</dd></div>
-          </dl>
-          <a href="case-study.html" class="link">Read the case study</a>
+        <article class="card case-card reveal" aria-labelledby="c2-h">
+          <div class="case-preview" aria-hidden="true">
+            <svg viewBox="0 0 320 180" font-family="Instrument Sans, sans-serif" font-size="11">
+              <g fill="#FCFAF6" stroke="#C9C2B6">
+                <rect x="8" y="40" width="80" height="34" rx="3"/>
+                <rect x="120" y="40" width="80" height="34" rx="3"/>
+                <rect x="232" y="40" width="80" height="34" rx="3" stroke="#1C2A39" stroke-width="1.5"/>
+                <rect x="120" y="112" width="80" height="34" rx="3"/>
+                <rect x="232" y="112" width="80" height="34" rx="3"/>
+              </g>
+              <g fill="#1C2A39" text-anchor="middle">
+                <text x="48" y="61">GOV.UK CSV</text>
+                <text x="160" y="61">Fetch + clean</text>
+                <text x="272" y="61">SQLite</text>
+                <text x="160" y="133">Change log</text>
+                <text x="272" y="133">Dashboard</text>
+              </g>
+              <g fill="none" stroke="#5A6470" stroke-width="1.5">
+                <path d="M90 57h26M110 52l6 5-6 5"/>
+                <path d="M202 57h26M222 52l6 5-6 5"/>
+                <path d="M160 76v32M155 102l5 6 5-6"/>
+                <path d="M272 76v32M267 102l5 6 5-6"/>
+              </g>
+              <text x="8" y="20" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470">DAILY, ON WEEKDAYS</text>
+              <circle cx="150" cy="17" r="3" fill="#C08A2E"/>
+            </svg>
+          </div>
+          <div class="case-content">
+            <p class="label">Data engineering</p>
+            <h3 id="c2-h" class="heading">UK Sponsor Licence Tracker</h3>
+            <dl class="facts">
+              <div><dt class="label">Business challenge</dt><dd>The UK register of licensed visa sponsors is published as a single file, so changes over time are invisible.</dd></div>
+              <div><dt class="label">Solution</dt><dd>An automated pipeline that records additions and removals, feeding a searchable dashboard.</dd></div>
+              <div><dt class="label">Technical approach</dt><dd>A scheduled GitHub Actions job fetches the register, cleans it, compares it with the previous day and stores it in SQLite.</dd></div>
+              <div><dt class="label">Validation</dt><dd>Each run matches records on organisation and visa route, so additions and removals are counted against the previous day rather than re-imported. Town names are standardised before comparison.</dd></div>
+              <div><dt class="label">Outcome</dt><dd>293 automated updates logged from April 2025 to June 2026; 159,611 records tracked.</dd></div>
+              <div><dt class="label">Stack</dt><dd class="mono">Python · pandas · BeautifulSoup · SQLite · GitHub Actions · Streamlit</dd></div>
+            </dl>
+            <div class="links-row">
+              <a href="https://uksponsorlist.streamlit.app/" class="arrow-link" rel="noopener">Live dashboard <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+              <a href="https://github.com/sa-diq/uktier2-sponsorlist" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            </div>
+          </div>
         </article>
 
-        <article class="card case-card" aria-labelledby="c3-h">
-          <p class="label">03 / [Financial services]</p>
-          <h3 id="c3-h" class="heading">[Project title]</h3>
-          <dl class="facts">
-            <div><dt class="label">Problem</dt><dd>[The decision this supports, and for whom]</dd></div>
-            <div><dt class="label">Approach</dt><dd>[Method in one line]</dd></div>
-            <div><dt class="label">Evaluation</dt><dd>[Primary metric, 95% CI, against baseline]</dd></div>
-            <div><dt class="label">Outcome</dt><dd>[What changed as a result]</dd></div>
-            <div><dt class="label">Stack</dt><dd>[Tools]</dd></div>
-          </dl>
-          <a href="case-study.html" class="link">Read the case study</a>
+        <article class="card case-card reveal" aria-labelledby="c3-h">
+          <div class="case-preview" aria-hidden="true">
+            <svg viewBox="0 0 320 180" font-family="IBM Plex Mono, monospace" font-size="10">
+              <line x1="40" y1="150" x2="304" y2="150" stroke="#1C2A39"/>
+              <line x1="40" y1="20" x2="40" y2="150" stroke="#1C2A39"/>
+              <text x="304" y="168" text-anchor="end" fill="#5A6470">P, MEAN STRESS</text>
+              <text x="14" y="20" fill="#5A6470">Q</text>
+              <path d="M40 150 L290 32" stroke="#C9C2B6" stroke-dasharray="3 4"/>
+              <g fill="#1C2A39"><circle cx="78" cy="124" r="3"/><circle cx="104" cy="114" r="3"/><circle cx="132" cy="104" r="3"/><circle cx="158" cy="90" r="3"/><circle cx="186" cy="80" r="3"/></g>
+              <g fill="#C08A2E"><circle cx="96" cy="132" r="3"/><circle cx="126" cy="120" r="3"/><circle cx="160" cy="106" r="3"/><circle cx="196" cy="94" r="3"/><circle cx="230" cy="78" r="3"/></g>
+              <g fill="none" stroke="#5A6470"><circle cx="150" cy="136" r="3"/><circle cx="188" cy="124" r="3"/><circle cx="224" cy="110" r="3"/><circle cx="258" cy="96" r="3"/></g>
+              <text x="304" y="20" text-anchor="end" fill="#5A6470">SCHEMATIC</text>
+            </svg>
+          </div>
+          <div class="case-content">
+            <p class="label">AI &amp; data tools</p>
+            <h3 id="c3-h" class="heading">Q-P Plot Digitiser</h3>
+            <dl class="facts">
+              <div><dt class="label">Business challenge</dt><dd>Decades of rock mechanics results exist only as plots in published papers, so they can't be analysed together.</dd></div>
+              <div><dt class="label">Solution</dt><dd>A web tool that turns published plots into a shared database, which can be queried in SQL or plain English.</dd></div>
+              <div><dt class="label">Technical approach</dt><dd>Interactive axis calibration and point extraction, PostgreSQL storage, and an LLM that translates questions into SQL.</dd></div>
+              <div><dt class="label">Validation</dt><dd>Each extracted dataset is checked against an overlay of the original plot. Generated SQL is limited to read-only queries of up to 50 rows.</dd></div>
+              <div><dt class="label">Outcome</dt><dd>An open-source research tool built with the University of Leeds School of Earth &amp; Environment and LIDA.</dd></div>
+              <div><dt class="label">Stack</dt><dd class="mono">Python · Streamlit · PostgreSQL · LLM API (OpenRouter)</dd></div>
+            </dl>
+            <div class="links-row">
+              <a href="https://qp-digitiser.streamlit.app/" class="arrow-link" rel="noopener">Live tool <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+              <a href="https://github.com/sa-diq/rock-strength" class="arrow-link" rel="noopener">Code <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+            </div>
+          </div>
         </article>
       </div>
-      <p class="small muted">Work carried out inside SAIL is not shown here. Every project on this site uses public or synthetic data, under the licence stated on its page.</p>
+      <p class="small muted reveal">Work carried out inside the SAIL Databank is not shown on this site. The projects here are independent work on public or openly available data.</p>
     </section>
 
-    <!-- ─── EXPERIENCE ───────────────────────────────────────── -->
-    <section id="experience" class="section" aria-labelledby="exp-h" style="margin-top: 96px">
-      <p class="label">01 / Experience</p>
-      <h2 id="exp-h" class="display-l">Experience</h2>
-      <ol class="timeline">
-        <li>
-          <p class="label when">June 2026 to present</p>
-          <div class="what stack">
-            <h3 class="heading">Data Scientist, Population Data Science</h3>
-            <p class="strong">Swansea University</p>
-            <p class="muted">HDR UK Big Data for Complex Disease programme</p>
-            <ul>
-              <li>[Outcome: what you did, with what data, and what changed]</li>
-              <li>[Outcome]</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="label when">[Start] to [end]</p>
-          <div class="what stack">
-            <h3 class="heading">[Role title]</h3>
-            <p class="strong">University of Leeds, Leeds Institute for Data Analytics (LIDA)</p>
-            <p class="muted">Children's social care and net zero research</p>
-            <ul>
-              <li>[Outcome]</li>
-              <li>[Outcome]</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <p class="label when">[Start] to [end]</p>
-          <div class="what stack">
-            <h3 class="heading">Data Analyst</h3>
-            <p class="strong">Hugo Technologies</p>
-            <ul>
-              <li>[Outcome]</li>
-              <li>[Outcome]</li>
-            </ul>
-          </div>
-        </li>
+    <!-- ─── HOW I WORK ───────────────────────────────────────── -->
+    <section id="approach" class="home-section home-section--ruled" aria-labelledby="approach-h">
+      <div class="section-intro reveal">
+        <p class="label">04 / How I work</p>
+        <h2 id="approach-h" class="display-l">Evidence first, at every stage</h2>
+        <p class="body-l">A structured process that makes it clear, before anything is built, what the work has to achieve and how we will know it has.</p>
+      </div>
+      <ol class="process reveal">
+        <li><p class="label">01</p><h3 class="heading">Discovery</h3><p>Agree the decision the work should support, who will use the output, and what would count as success.</p><p class="output">Output: problem statement and success criterion</p></li>
+        <li><p class="label">02</p><h3 class="heading">Solution design</h3><p>Choose the simplest approach that could meet the criterion, and the baseline it has to beat.</p><p class="output">Output: approach, data plan and baseline</p></li>
+        <li><p class="label">03</p><h3 class="heading">Development</h3><p>Build in versioned, tested code, with pipelines that can be re-run from scratch.</p><p class="output">Output: a working system</p></li>
+        <li><p class="label">04</p><h3 class="heading">Evaluation</h3><p>Test on held-out data against the baseline, and write down where the system fails.</p><p class="output">Output: evaluation report with limitations</p></li>
+        <li><p class="label">05</p><h3 class="heading">Delivery</h3><p>Ship it as an API, dashboard or scheduled job, with documentation so your team can run it.</p><p class="output">Output: deployed system and handover notes</p></li>
       </ol>
     </section>
 
-    <!-- ─── SKILLS ───────────────────────────────────────────── -->
-    <section class="section" aria-labelledby="skills-h">
-      <p class="label">02 / Skills</p>
-      <h2 id="skills-h" class="display-l">Skills</h2>
-      <div class="grid grid--260">
-        <div class="card"><p class="strong">NLP and LLMs</p><p class="facts-line">[What you can do, in one line]</p><p class="mono">[Tools and methods]</p></div>
-        <div class="card"><p class="strong">Classical ML and statistics</p><p class="facts-line">[What you can do, in one line]</p><p class="mono">[Tools and methods]</p></div>
-        <div class="card"><p class="strong">Data engineering and MLOps</p><p class="facts-line">[What you can do, in one line]</p><p class="mono">[Tools and methods]</p></div>
-        <div class="card"><p class="strong">Governance</p><p class="facts-line">[Trusted research environments, de-identification, output checking]</p><p class="mono">[Tools and methods]</p></div>
-      </div>
-    </section>
-
-    <!-- ─── RESEARCH ─────────────────────────────────────────── -->
-    <section class="section" aria-labelledby="pubs-h">
-      <p class="label">03 / Research</p>
-      <h2 id="pubs-h" class="display-l">Research and publications</h2>
-      <article class="card" style="gap: 10px; max-width: 860px">
-        <p class="label">Peer reviewed / [Year]</p>
-        <h3 class="heading">[Paper title]</h3>
-        <p class="facts-line muted">[Authors]. <em>[Journal]</em>, [volume]([issue]), [pages].</p>
-        <p>[One sentence in plain English: what the paper found and why it matters.]</p>
-        <a href="#doi" class="link" style="align-self: flex-start">Read the paper (DOI)</a>
-      </article>
-    </section>
-
-    <!-- ─── EDUCATION ────────────────────────────────────────── -->
-    <section class="section" aria-labelledby="edu-h">
-      <p class="label">04 / Education</p>
-      <h2 id="edu-h" class="display-l">Education and certifications</h2>
-      <div class="two-col">
-        <div class="stack">
-          <p class="label label--ink" style="margin-bottom: 8px">Education</p>
-          <div class="record"><div><p class="strong">MSc Applied Data Science, Distinction</p><p class="muted">Teesside University</p></div><p class="mono">[Year]</p></div>
-          <div class="record"><div><p class="strong">BSc Agricultural and Environmental Engineering</p><p class="muted">Obafemi Awolowo University</p></div><p class="mono">[Year]</p></div>
-        </div>
-        <div class="stack">
-          <p class="label label--ink" style="margin-bottom: 8px">Certifications</p>
-          <div class="record"><div><p class="strong">AWS Certified Machine Learning Engineer, Associate</p><p class="muted">Amazon Web Services</p></div><p class="mono">[Year]</p></div>
-          <div class="record"><div><p class="strong">Power BI Data Analyst Associate</p><p class="muted">Microsoft</p></div><p class="mono">[Year]</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─── MEMBERSHIPS ──────────────────────────────────────── -->
-    <section class="section" aria-labelledby="mem-h" style="gap: 16px">
-      <p class="label">05 / Memberships</p>
-      <h2 id="mem-h" class="display-l">Memberships</h2>
-      <div class="record record--ink" style="max-width: 860px"><p class="strong">British Computer Society (BCS)</p><p class="mono">[Membership grade]</p></div>
-    </section>
-
-    <!-- ─── CV CTA ───────────────────────────────────────────── -->
-    <section aria-labelledby="cta-h" style="padding: 48px 0 96px">
-      <div class="card panel cta">
-        <div class="cta-copy stack">
-          <!-- CV version, hidden until resume.pdf is added. To restore, swap it back in for the block below:
-          <h2 id="cta-h" class="display-l">The full record is in my CV</h2>
-          <p class="muted">[Two pages, updated month year.]</p>
-          <div class="cta-actions">
-            <a href="resume.pdf" class="btn btn--lg">Download CV (PDF)</a>
-            <a href="mailto:sadiq@sbalogun.com" class="u" style="padding: 12px 0">sadiq@sbalogun.com</a>
+    <!-- ─── ABOUT & EXPERIENCE ───────────────────────────────── -->
+    <section id="about" class="home-section home-section--ruled" aria-labelledby="about-h">
+      <div class="about">
+        <div class="about-copy reveal">
+          <p class="label">05 / About</p>
+          <h2 id="about-h" class="display-l">About me</h2>
+          <p class="body-l">I'm a data scientist and AI engineer based in Swansea, Wales.</p>
+          <p>In my role in Population Data Science at Swansea University, I work with linked health and social care records inside the SAIL Databank trusted research environment. There, analysis is governed, outputs are checked before they leave, and methods have to stand up to scrutiny.</p>
+          <p>Outside that role I build end-to-end systems on public data: forecasting services, automated pipelines and LLM tools. I hold each one to the same standard: a clear baseline, an honest evaluation and stated limitations.</p>
+          <div class="distinction">
+            <p class="strong">Employment and independent work</p>
+            <p class="small muted">The experience listed here is my employed work. The services and projects on this site are independent of it and use only public or openly available data.</p>
           </div>
+          <!-- CV hidden until resume.pdf is added. To restore, uncomment:
+          <a href="resume.pdf" class="arrow-link">Download CV (PDF) <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
           -->
-          <h2 id="cta-h" class="display-l">Get in touch</h2>
-          <div class="cta-actions">
-            <a href="mailto:sadiq@sbalogun.com" class="btn btn--lg">Email sadiq@sbalogun.com</a>
-            <a href="https://www.linkedin.com/in/sadiq-balogun" class="u" rel="noopener" style="padding: 12px 0">LinkedIn</a>
+        </div>
+
+        <div class="stack reveal" style="gap: 40px">
+          <div class="stack" style="gap: 8px">
+            <p class="label label--ink">Experience</p>
+            <ol class="timeline">
+              <li>
+                <p class="label when">June 2026 to present</p>
+                <div class="what stack">
+                  <h3 class="heading">Data Scientist, Population Data Science</h3>
+                  <p class="strong">Swansea University</p>
+                  <p class="muted">HDR UK Big Data for Complex Disease programme. Linked health and social care data in the SAIL Databank.</p>
+                </div>
+              </li>
+              <li>
+                <p class="label when">Previously</p>
+                <div class="what stack">
+                  <h3 class="heading">Leeds Institute for Data Analytics (LIDA)</h3>
+                  <p class="strong">University of Leeds</p>
+                  <p class="muted">Children's social care and net zero research. Built the Q-P Plot Digitiser with the School of Earth &amp; Environment.</p>
+                </div>
+              </li>
+              <li>
+                <p class="label when">Previously</p>
+                <div class="what stack">
+                  <h3 class="heading">Data Analyst</h3>
+                  <p class="strong">Hugo Technologies</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="stack" style="gap: 0">
+            <p class="label label--ink" style="margin-bottom: 8px">Tools I use</p>
+            <div class="skill-group"><p class="strong">Machine learning &amp; AI</p><div class="chips"><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Optuna</span><span class="chip">MLflow</span><span class="chip">LLM APIs</span><span class="chip">OpenCV</span></div></div>
+            <div class="skill-group"><p class="strong">Data engineering</p><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">Snowflake</span><span class="chip">Apache Spark</span><span class="chip">Airflow</span><span class="chip">GitHub Actions</span></div></div>
+            <div class="skill-group"><p class="strong">Deployment &amp; analytics</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Google Cloud</span><span class="chip">Streamlit</span><span class="chip">Power BI</span><span class="chip">R</span></div></div>
+          </div>
+
+          <div class="two-col">
+            <div class="stack">
+              <p class="label label--ink" style="margin-bottom: 8px">Education</p>
+              <div class="record"><div><p class="strong">MSc Applied Data Science, Distinction</p><p class="muted">Teesside University</p></div></div>
+              <div class="record"><div><p class="strong">BSc Agricultural and Environmental Engineering</p><p class="muted">Obafemi Awolowo University</p></div></div>
+            </div>
+            <div class="stack">
+              <p class="label label--ink" style="margin-bottom: 8px">Certifications &amp; membership</p>
+              <div class="record"><div><p class="strong">AWS Certified Machine Learning Engineer, Associate</p><p class="muted">Amazon Web Services</p></div></div>
+              <div class="record"><div><p class="strong">Power BI Data Analyst Associate</p><p class="muted">Microsoft</p></div></div>
+              <div class="record"><div><p class="strong">British Computer Society (BCS)</p><p class="muted">Member</p></div></div>
+            </div>
           </div>
         </div>
-        <div class="cohort" aria-hidden="true">
-          <div class="cohort-grid" data-rows="12" data-cx="16.5" data-cy="5.5" data-rx="5.4" data-ry="3.4"></div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ──────────────────────────────────────────── -->
+    <section id="contact" class="home-section" aria-labelledby="contact-h" style="padding-bottom: 96px">
+      <div class="closing reveal">
+        <div class="stack" style="gap: 20px">
+          <p class="label">06 / Contact</p>
+          <h2 id="contact-h" class="display-l">Have a problem that data or AI could help solve?</h2>
+          <p class="body-l">Whether you're exploring an AI application, looking to make better use of your data or considering a machine learning solution, I'd be interested in discussing the problem.</p>
+          <div class="hero-actions">
+            <a href="mailto:sadiq@sbalogun.com?subject=Project%20enquiry" class="btn btn--lg">Email sadiq@sbalogun.com <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+          </div>
+        </div>
+        <div class="closing-links">
+          <a href="mailto:sadiq@sbalogun.com"><span class="label">Email</span><span>sadiq@sbalogun.com</span></a>
+          <a href="https://www.linkedin.com/in/sadiq-balogun" rel="noopener"><span class="label">LinkedIn</span><span>linkedin.com/in/sadiq-balogun <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+          <a href="https://github.com/sa-diq" rel="noopener"><span class="label">GitHub</span><span>github.com/sa-diq <svg class="arrow arrow--ext" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+          <div><span class="label">Based in</span><span>Swansea, Wales</span></div>
         </div>
       </div>
     </section>
@@ -258,12 +529,11 @@
 
   <footer class="site-footer">
     <div class="footer-inner label">
-      <a href="mailto:sadiq@sbalogun.com" class="no-case">sadiq@sbalogun.com</a>
+      <span class="no-case">© Sadiq Balogun</span>
       <span class="footer-links">
+        <a href="mailto:sadiq@sbalogun.com" class="no-case">sadiq@sbalogun.com</a>
         <a href="https://www.linkedin.com/in/sadiq-balogun" rel="noopener">LinkedIn</a>
         <a href="https://github.com/sa-diq" rel="noopener">GitHub</a>
-        <a href="#how">How this site works</a>
-        <a href="#llms" class="no-case">/llms.txt</a>
       </span>
     </div>
   </footer>
