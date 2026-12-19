@@ -325,9 +325,8 @@ a:hover { color: var(--ink-muted); }
 /* Arrow links: the arrow nudges right on hover */
 .arrow-link { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; padding: 10px 0; }
 .arrow { flex: none; transition: transform var(--dur) var(--ease); }
-a:hover > .arrow, a:focus-visible > .arrow { transform: translateX(4px); }
-.arrow--ext { transform: rotate(-45deg); }
-a:hover > .arrow--ext, a:focus-visible > .arrow--ext { transform: rotate(-45deg) translateX(3px); }
+a:hover .arrow, a:focus-visible .arrow { transform: translateX(3px); }
+a:hover .arrow--ext, a:focus-visible .arrow--ext { transform: translate(2px, -2px); }
 .links-row { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: auto; }
 
 /* Evidence strip under the hero (verified facts only) */
@@ -460,6 +459,7 @@ a:hover > .arrow--ext, a:focus-visible > .arrow--ext { transform: rotate(-45deg)
   .js .reveal, .js .portrait { opacity: 1; transform: none; }
   .js .compare-fill { transform: none; }
   .case-card:hover, .case-card:focus-within { transform: none; }
+  .arrow, .mark .icon { transform: none !important; }
 }
 
 /* ─── Tablet ────────────────────────────────────────────────── */
@@ -472,6 +472,36 @@ a:hover > .arrow--ext, a:focus-visible > .arrow--ext { transform: rotate(-45deg)
   .about { grid-template-columns: 1fr; }
   .closing { grid-template-columns: 1fr; padding: 40px; }
 }
+
+
+/* ─── Icons (Lucide outline, inlined SVG; ISC licence, lucide.dev.
+   GitHub and LinkedIn marks: Tabler Icons outline, MIT licence) ────
+   One stroke weight everywhere: 1.5px on screen whatever the icon size.
+   Sizes: 16px inside small text and chips, 18px inline, 26px for services
+   and process stages. Icons are decorative (aria-hidden); the text beside
+   them always carries the meaning. */
+.icon { flex: none; display: inline-block; vertical-align: middle; stroke-width: 1.5px; }
+.icon * { vector-effect: non-scaling-stroke; }
+.label--icon { display: inline-flex; align-items: center; gap: 8px; }
+.label--icon .icon { color: var(--ink-muted); }
+.label--ink .icon { color: var(--ink); }
+.mark { display: flex; align-items: center; gap: 12px; }
+.mark .icon { color: var(--ink-muted); transition: color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.service:hover .mark .icon { color: var(--ink); transform: translateY(-2px); }
+.process li:hover .mark .icon { color: var(--ink); }
+.step { display: inline-flex; align-items: center; gap: 8px; }
+.step .icon { color: var(--ink-muted); }
+.step--model .icon { color: var(--ink); }
+.limit-note { display: flex; gap: 12px; align-items: flex-start; }
+.limit-note .icon { color: var(--ink-muted); margin-top: 2px; }
+.u--icon { display: inline-flex; align-items: center; gap: 4px; }
+.btn .icon { margin-left: -2px; }
+.footer-links a { display: inline-flex; align-items: center; gap: 6px; }
+.footer-links .icon { opacity: 0.6; transition: opacity var(--dur) var(--ease); }
+.footer-links a:hover .icon, .footer-links a:focus-visible .icon { opacity: 1; }
+.closing-links .label--icon .icon { color: var(--on-ink-muted); }
+.closing-links a, .closing-links div { align-items: center; }
+.contact-list > div { align-items: center; }
 
 /* ─── Small screens ─────────────────────────────────────────── */
 @media (max-width: 640px) {
@@ -494,4 +524,9 @@ a:hover > .arrow--ext, a:focus-visible > .arrow--ext { transform: rotate(-45deg)
   .nav-links { gap: 4px 20px; font-size: 14px; }
   .nav-links .btn { display: none; }
   .portrait { width: 260px; flex-basis: auto; }
+  /* Pipeline reads top to bottom on phones, so arrows never strand at a line start */
+  .flow { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .flow-arrow { transform: rotate(90deg); margin: 2px 0 2px 16px; }
+  .closing-links a, .closing-links div { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .footer-links { gap: 8px 16px; }
 }

@@ -31,3 +31,9 @@ No build tools or dependencies needed. Just open `index.html` in your browser.
 - HTML5 & CSS3 (no frameworks)
 - Instrument Serif, Instrument Sans and IBM Plex Mono via Google Fonts
 - Hosted on [Cloudflare Pages](https://pages.cloudflare.com): `main` deploys to sbalogun.com; every other branch gets a preview link
+
+## Icons
+
+Icons are inline SVGs from [Lucide](https://lucide.dev) (ISC licence); GitHub and LinkedIn marks are from [Tabler Icons](https://tabler.io/icons) (MIT), chosen because they match Lucide's 24px grid and outline style. There is no icon package to install: copy an icon's SVG from lucide.dev, add `class="icon"` and `aria-hidden="true"`, and set `width`/`height` (16 in small text, 18 inline, 26 for services and process stages). The stylesheet fixes the stroke at 1.5px for every size.
+
+Each idea has one icon, reused wherever it appears: a service's icon also marks project cards in that category (for example, chart-line for machine learning, database for data engineering).
