@@ -1,0 +1,145 @@
+---
+title: City-scale EV charging demand forecasting
+shortTitle: EV charging demand forecasting
+category: Machine learning
+# in-progress until the December test month is scored
+status: in-progress
+order: 1
+featured: true
+flagship: true
+summary: "An hourly, city-level forecast of charging demand across 15 cities, served by a FastAPI service in Docker. Validation error was 24% lower than a same-hour-yesterday baseline."
+stack: [XGBoost, Optuna, MLflow, FastAPI, Docker, GitHub Actions]
+links:
+  - { label: Code, href: "https://github.com/sa-diq/ev-ml-project" }
+card:
+  preview: spark
+  challenge: "Operators need to anticipate evening charging peaks rather than react to them."
+  solution: "An hourly, city-level demand forecast served through a REST API."
+  approach: "XGBoost on cyclic time features and 24h and 168h lags, tuned with Optuna."
+  validation: "RMSE 0.0539 against 0.0711 for a same-hour-yesterday baseline, on the November validation month."
+  outcome: "A containerised forecasting service with CI tests and tracked experiments."
+  stack: "Python · XGBoost · Optuna · MLflow · FastAPI · Docker · GitHub Actions"
+caseStudy: true
+intro: "An hourly forecast of how busy charging stations will be in each of 15 cities, served through an API. On the validation month it cut error by 24% against a same-hour-yesterday baseline. That figure needs the caveats in section 04."
+facts:
+  role: "Sole developer: data, modelling, API and CI"
+  data: "1,317,750 half-hourly readings, about 150 stations, July to December 2025"
+  status: "Working prototype; test month not yet scored"
+glance:
+  decision: "How an operator plans for the next few hours: staffing, pricing or load management ahead of the evening peak."
+  headline: "Validation RMSE 0.0539 against 0.0711 for the baseline, 24% lower. MAE 0.0381."
+  limitation: "The score comes from the month also used for early stopping, and the baseline sees less recent data than the model does."
+# Read by the home page evaluation panel. The 24% is calculated from these.
+metrics:
+  validation: "Nov 2025, 15 cities"
+  rmse: 0.0539
+  baseline_rmse: 0.0711
+  mae: 0.0381
+---
+import Chart from '../../components/Chart.astro';
+import ChartLegend from '../../components/ChartLegend.astro';
+import Flow from '../../components/Flow.astro';
+
+## Problem and decision
+
+Charging demand is uneven. Across the sample stations, ports in use climb from almost none overnight to over 40% between 16:00 and 19:00. An operator who only sees demand as it arrives can't plan for it. The goal was to predict each city's utilisation, the share of charging ports in use, for each upcoming hour.
+
+<div class="card">
+  <p class="label">Success criterion</p>
+  <p>Beat a forecast anyone could make without a model, the same hour yesterday, on data the model was not trained on.</p>
+</div>
+
+<figure class="stack" style="gap: 12px">
+  <div class="section-head" style="align-items: baseline">
+    <p class="label label--ink">Ports in use by hour of day</p>
+    <ChartLegend />
+  </div>
+  <Chart>
+    <figcaption class="small muted">Real data from the repository's public sample: 11 Atlanta stations, 1–2 July 2025. Hover or tab through the bars for values.</figcaption>
+  </Chart>
+</figure>
+
+## Data and constraints
+
+<div class="grid grid--220">
+  <div class="constraint"><p class="strong">Volume</p><p class="small muted">1.3 million half-hourly readings: too many to model raw, so they are aggregated to one row per city per hour.</p></div>
+  <div class="constraint"><p class="strong">Time order</p><p class="small muted">Demand depends on yesterday and last week, so a random split would leak the future into training.</p></div>
+  <div class="constraint"><p class="strong">Portability</p><p class="small muted">The pipeline loads the full data from S3 when credentials exist, and otherwise uses a small sample file shipped with the code.</p></div>
+</div>
+
+<div class="table-wrap">
+  <table class="table table--alt">
+    <caption class="label">Time-based split, city-hours</caption>
+    <thead><tr><th scope="col">Set</th><th scope="col">Period</th><th scope="col" class="num">City-hours</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Train</th><td>July to October 2025</td><td class="num">41,760</td></tr>
+      <tr><th scope="row">Validation</th><td>November 2025</td><td class="num">10,800</td></tr>
+      <tr><th scope="row">Test</th><td>December 2025</td><td class="num">10,815</td></tr>
+    </tbody>
+  </table>
+</div>
+
+## Approach
+
+<figure class="card diagram">
+  <Flow label="Forecasting pipeline" steps={[
+    { label: 'Half-hourly telemetry', icon: 'database' },
+    { label: 'City-hour aggregation', icon: 'table-2' },
+    { label: 'Features', icon: 'sliders-horizontal' },
+    { label: 'XGBoost', icon: 'network', model: true },
+    { label: 'FastAPI', icon: 'server' },
+  ]} />
+  <figcaption class="small muted">Outlined: the model evaluated in section 04.</figcaption>
+</figure>
+
+**Features.** Hour of day and day of week encoded as sine and cosine, so 23:00 sits next to 00:00. Utilisation 24 hours and 168 hours earlier. The mean of the previous 24 hours, shifted one hour so the current value never leaks in. Traffic congestion, temperature and a peak-hour flag from the source data.
+
+**Lags across split boundaries.** Lags are computed on the full time series before splitting. The first day of November can then use the last days of October, instead of losing a week of validation data to empty lags.
+
+**Model.** XGBoost with 1,000 trees, learning rate 0.05 and depth 6, with early stopping after 50 rounds without improvement. Hyperparameters were searched with Optuna, and every run was logged to MLflow.
+
+## Evaluation
+
+<div class="table-wrap">
+  <table class="table table--metrics">
+    <thead><tr><th scope="col">Metric, November 2025</th><th scope="col" class="num">XGBoost</th><th scope="col" class="num">Same hour yesterday</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RMSE</th><td class="num">0.0539</td><td class="num">0.0711</td></tr>
+      <tr><th scope="row">MAE</th><td class="num">0.0381</td><td class="num">not reported</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="small muted">Utilisation runs from 0 to 1, so an RMSE of 0.0539 is roughly 5 percentage points of ports.</p>
+
+<div class="stack" style="gap: 12px">
+  <p class="label label--ink">Why to read 24% with care</p>
+  <div class="card" style="gap: 4px"><p class="strong">The validation month was also used to stop training</p><p class="small muted">Early stopping picked the number of trees using November, so November's score is likely optimistic. December was held out for this purpose but has not been scored yet.</p></div>
+  <div class="card" style="gap: 4px"><p class="strong">The baseline is weaker than it looks</p><p class="small muted">The model sees the previous hour through its rolling mean, while the baseline only sees the same hour a day earlier. A fairer comparison adds a last-hour baseline. Without one, part of the 24% may come from fresher data rather than from the model.</p></div>
+  <div class="card" style="gap: 4px"><p class="strong">Some inputs are only known after the fact</p><p class="small muted">Traffic and temperature are recorded values, not forecasts. In real use the model would get forecasts of them, which are noisier. The definition of the peak-hour flag also needs checking, in case it is derived from the demand being predicted.</p></div>
+</div>
+
+## Deployment
+
+The trained model is served by a FastAPI service with a `/predict` endpoint and a `/health` check. It repeats the training feature transformations at request time and clips predictions to the valid 0–1 range. The service ships as a Docker image, and GitHub Actions runs the test suite on every push.
+
+## Reproduce
+
+<div class="code-block">
+  <p class="label">Train and serve, using the bundled sample data</p>
+  <pre>{`git clone https://github.com/sa-diq/ev-ml-project && cd ev-ml-project
+pip install -r requirements.txt
+python src/models/train_model.py
+docker build -t ev-demand-api . && docker run -p 8000:8000 ev-demand-api`}</pre>
+  <p class="label">Without AWS credentials the pipeline falls back to data/sample_demand.parquet, so numbers will differ from the full-data results above.</p>
+</div>
+
+## What I would do next
+
+<ul class="decisions">
+  <li><strong>Score December once</strong> and report it next to November, with a last-hour baseline added.</li>
+  <li><strong>Feed the model forecasts</strong> of traffic and temperature instead of recorded values, and check how the peak-hour flag is defined.</li>
+  <li><strong>Monitor drift</strong> with a scheduled check for shifts in incoming data, orchestrated in Airflow, with MLflow artefacts moved to S3.</li>
+</ul>
+
+<div class="card small muted">Built on a dataset supplied with the project, not on any operator's live data. These results do not establish accuracy for operational use.</div>

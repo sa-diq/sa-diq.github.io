@@ -1,0 +1,52 @@
+---
+// Hourly utilisation bar chart, drawn at build time from src/data/ev-hourly.json.
+// The four busiest hours are highlighted. Bars are focusable; script.js shows
+// a tooltip on hover or focus, and the data is also available as a table.
+// Put the caption between the tags: <Chart><figcaption>…</figcaption></Chart>.
+import data from '../data/ev-hourly.json';
+
+const W = 600, H = 220, L = 34, R = 596, T = 12, B = 188;
+const ymax = 0.5;
+const step = (R - L) / 24;
+const bw = step * 0.62;
+const y = (v: number) => B - (v / ymax) * (B - T);
+const peak = new Set([...data.hours].sort((a, b) => b.utilisation - a.utilisation).slice(0, 4).map((h) => h.hour));
+const hh = (h: number) => String(h).padStart(2, '0');
+const pct = (u: number) => `${(u * 100).toFixed(1)}%`;
+const f1 = (n: number) => n.toFixed(1);
+---
+<div class="chart" data-chart>
+  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Mean charger utilisation by hour of day, sample data">
+    {[0, 0.25, 0.5].map((v) => (
+      <>
+        <line class="axis" x1={L} x2={R} y1={f1(y(v))} y2={f1(y(v))} />
+        <text class="tick" x={L - 6} y={f1(y(v) + 4)} text-anchor="end">{v * 100}%</text>
+      </>
+    ))}
+    {data.hours.map((h) => {
+      const height = (h.utilisation / ymax) * (B - T);
+      return (
+        <g class="col" tabindex="0" data-tip={`${hh(h.hour)}:00 · ${pct(h.utilisation)}`} aria-label={`${hh(h.hour)}:00, ${pct(h.utilisation)} of ports in use, ${h.readings} readings`}>
+          <rect class="hit" x={f1(L + h.hour * step)} y={T} width={f1(step)} height={B - T} />
+          <rect class={peak.has(h.hour) ? 'bar bar--peak' : 'bar'} x={f1(L + h.hour * step + (step - bw) / 2)} y={f1(B - height)} width={f1(bw)} height={f1(height)} rx="1.5" />
+        </g>
+      );
+    })}
+    {[0, 3, 6, 9, 12, 15, 18, 21].map((h) => (
+      <text class="tick" x={f1(L + h * step + step / 2)} y={B + 18} text-anchor="middle">{hh(h)}</text>
+    ))}
+  </svg>
+  <div class="chart-tip" aria-hidden="true"></div>
+</div>
+<slot />
+<details class="data-table">
+  <summary>Show the data as a table</summary>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th scope="col">Hour</th><th scope="col" class="num">Ports in use</th><th scope="col" class="num">Readings</th></tr></thead>
+      <tbody>
+        {data.hours.map((h) => <tr><th scope="row">{hh(h.hour)}:00</th><td class="num">{pct(h.utilisation)}</td><td class="num">{h.readings}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+</details>

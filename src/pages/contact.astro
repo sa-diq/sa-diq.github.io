@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+---
+<Base title="Contact | Sadiq Balogun" description="Discuss a data science, machine learning or AI project with Sadiq Balogun, based in Swansea, Wales." current="contact">
+  <main class="container contact">
+    <section class="contact-copy stack" aria-labelledby="contact-h">
+      <p class="label">Contact</p>
+      <h1 id="contact-h" class="display-xl">Have a problem that data or AI could help solve?</h1>
+      <p class="body-l">Whether you're exploring an AI application, looking to make better use of your data or considering a machine learning solution, I'd be interested in discussing the problem.</p>
+      <p class="muted">A short note on what you're trying to decide or automate, and what data you have, is enough to start.</p>
+      <dl class="contact-list">
+        <div><dt class="label label--icon"><Icon name="mail" /><span>Email</span></dt><dd><a href={`mailto:${site.email}?subject=Project%20enquiry`} class="contact-email">{site.email}</a></dd></div>
+        <div><dt class="label label--icon"><Icon name="linkedin" /><span>LinkedIn</span></dt><dd><a href={site.linkedin} class="u" rel="noopener">linkedin.com/in/sadiq-balogun</a></dd></div>
+        <div><dt class="label label--icon"><Icon name="github" /><span>GitHub</span></dt><dd><a href={site.github} class="u" rel="noopener">github.com/sa-diq</a></dd></div>
+        <div><dt class="label label--icon"><Icon name="map-pin" /><span>Based in</span></dt><dd>{site.location}</dd></div>
+      </dl>
+    </section>
+    <div class="cohort" aria-hidden="true">
+      <div class="cohort-grid" data-rows="20" data-cx="7.5" data-cy="12.5" data-rx="5.6" data-ry="4.6"></div>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import { categoryIcon } from '../lib/categories';
+interface Props { category: string }
+const { category } = Astro.props;
+---
+<p class="label label--icon"><Icon name={categoryIcon[category]} /><span>{category}</span></p>

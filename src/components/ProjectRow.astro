@@ -1,0 +1,32 @@
+---
+// One row of the work page list.
+import ArrowLink from './ArrowLink.astro';
+import CategoryLabel from './CategoryLabel.astro';
+import { caseStudyHref, type Project } from '../lib/projects';
+
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+const p = project.data;
+const n = String(index).padStart(2, '0');
+const links = [...(p.caseStudy ? [{ label: 'Case study', href: caseStudyHref(project) }] : []), ...p.links];
+---
+<li class="reveal">
+  <div class="meta stack">
+    {p.flagship ? (
+      <p class="label label--dot"><span class="dot" aria-hidden="true"></span>{n} / Flagship</p>
+    ) : p.status === 'in-progress' ? (
+      <p class="label inline-dot"><span class="dot dot--open" aria-hidden="true"></span>{n} / In progress</p>
+    ) : (
+      <p class="label">{n}</p>
+    )}
+    <CategoryLabel category={p.category} />
+  </div>
+  <div class="body stack">
+    <h2 class="heading">{p.shortTitle ?? p.title}</h2>
+    <p>{p.summary}</p>
+    <p class="mono small muted">{p.stack.join(' · ')}</p>
+  </div>
+  <div class="links-row link">
+    {links.map((l) => <ArrowLink href={l.href}>{l.label}</ArrowLink>)}
+  </div>
+</li>

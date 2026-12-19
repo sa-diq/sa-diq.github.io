@@ -1,0 +1,73 @@
+---
+// Shared page shell: <head>, navigation and footer for every page.
+import '../styles/style.css';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which nav item to mark as the current page. */
+  current?: 'work' | 'contact';
+  /** The home page links to its own contact section; other pages go to /contact/. */
+  ctaHref?: string;
+}
+const { title, description, current, ctaHref = '/contact/' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const nav = [
+  { href: '/#services', label: 'Services' },
+  { href: '/work/', label: 'Work', key: 'work' },
+  { href: '/#approach', label: 'Approach' },
+  { href: '/#about', label: 'About' },
+];
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={`${site.url}/portrait.webp`} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a href="/" class="nav-logo">{site.name}</a>
+      <div class="nav-links">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={item.key && item.key === current ? 'page' : undefined}>{item.label}</a>
+        ))}
+        <a href={ctaHref} class="btn">Discuss a project</a>
+        {site.cv && <a href={site.cv} class="btn btn--ghost"><Icon name="file-text" />Download CV</a>}
+      </div>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="footer-inner label">
+      <span class="no-case">© {site.name}</span>
+      <span class="footer-links">
+        <a href={`mailto:${site.email}`} class="no-case"><Icon name="mail" size={16} />{site.email}</a>
+        <a href={site.linkedin} rel="noopener"><Icon name="linkedin" size={16} />LinkedIn</a>
+        <a href={site.github} rel="noopener"><Icon name="github" size={16} />GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script is:inline src="/script.js"></script>
+</body>
+</html>

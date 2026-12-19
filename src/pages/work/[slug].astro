@@ -1,0 +1,44 @@
+---
+// Case study page, generated for every listed project with caseStudy: true.
+import Base from '../../layouts/Base.astro';
+import CaseStudyBody from '../../components/CaseStudyBody.astro';
+import { render } from 'astro:content';
+import { listedProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = (await listedProjects()).filter((p) => p.data.caseStudy);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const code = p.links.find((l) => l.label === 'Code');
+---
+<Base title={`${p.title} | Sadiq Balogun`} description={p.summary} current="work">
+  <main class="container" style="padding-bottom: 96px">
+    <section class="page-intro stack" aria-labelledby="cs-h" style="padding-bottom: 40px; max-width: 860px">
+      <p class="label"><a href="/work/" class="muted">Work</a> / {p.category}</p>
+      <h1 id="cs-h" class="display-xl">{p.title}</h1>
+      <p class="body-l">{p.intro}</p>
+    </section>
+
+    <section class="cs-facts" aria-label="Project facts">
+      <div><p class="label">Role</p><p>{p.facts!.role}</p></div>
+      <div><p class="label">Data</p><p>{p.facts!.data}</p></div>
+      <div><p class="label">Status</p><p class="inline-dot"><span class={p.status === 'complete' ? 'dot' : 'dot dot--open'} aria-hidden="true"></span>{p.facts!.status}</p></div>
+      <div><p class="label">Links</p><p class="inline-links">
+        {code && <a href={code.href} class="u" rel="noopener">Code</a>}
+        {p.links.filter((l) => l !== code).map((l) => <a href={l.href} class="u" rel="noopener">{l.label}</a>)}
+      </p></div>
+    </section>
+
+    <section class="grid grid--260" aria-label="At a glance" style="padding-top: 40px">
+      <div class="card"><p class="label">Decision supported</p><p>{p.glance!.decision}</p></div>
+      <div class="card card--ink-border"><p class="label label--dot"><span class="dot" aria-hidden="true"></span>Headline result</p><p>{p.glance!.headline}</p></div>
+      <div class="card"><p class="label">Biggest limitation</p><p>{p.glance!.limitation}</p></div>
+    </section>
+
+    <CaseStudyBody><Content /></CaseStudyBody>
+  </main>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { listedProjects } from '../../lib/projects';
+const projects = await listedProjects();
+---
+<Base title="Work | Sadiq Balogun" description="Selected machine learning, AI and data engineering projects by Sadiq Balogun, each with its evaluation and limitations." current="work">
+  <main class="container" style="padding-bottom: 96px">
+    <section class="page-intro stack" aria-labelledby="work-h">
+      <p class="label">Work</p>
+      <h1 id="work-h" class="display-xl">Selected work</h1>
+      <p class="body-l">Independent projects, each with its code public. Where a project makes a claim, the evaluation behind it and its limits are stated.</p>
+    </section>
+
+    <ol class="project-list" aria-label="Projects">
+      {projects.map((project, i) => <ProjectRow project={project} index={i + 1} />)}
+    </ol>
+
+    <div class="card" style="margin-top: 48px; gap: 4px; max-width: 760px">
+      <p class="strong">About the data on this site</p>
+      <p>Work carried out in my employed role, inside the SAIL Databank, is not shown here. These projects use public or openly available data.</p>
+    </div>
+  </main>
+</Base>

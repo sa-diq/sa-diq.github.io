@@ -1,0 +1,305 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import Chart from '../components/Chart.astro';
+import ChartLegend from '../components/ChartLegend.astro';
+import Flow from '../components/Flow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { listedProjects, caseStudyHref, isExternal } from '../lib/projects';
+import { services, process } from '../data/home';
+import { site } from '../lib/site';
+
+const projects = await listedProjects();
+const featured = projects.filter((p) => p.data.featured);
+const flagship = projects.find((p) => p.data.flagship)!;
+const sponsor = projects.find((p) => p.id === 'uk-sponsor-licence-tracker');
+
+// Evaluation panel numbers come from the flagship project's file.
+const m = flagship.data.metrics as { validation: string; rmse: number; baseline_rmse: number; mae: number };
+const reduction = Math.round((1 - m.rmse / m.baseline_rmse) * 100);
+const barScale = 0.08; // RMSE that fills the bar
+const bar = (v: number) => `${((v / barScale) * 100).toFixed(1)}%`;
+const code = flagship.data.links.find((l) => l.label === 'Code');
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: `${site.url}/`,
+  image: `${site.url}/portrait.webp`,
+  email: `mailto:${site.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Swansea', addressRegion: 'Wales', addressCountry: 'GB' },
+  worksFor: { '@type': 'CollegeOrUniversity', name: 'Swansea University' },
+  sameAs: [site.linkedin, site.github],
+};
+---
+<Base
+  title="Sadiq Balogun | Data Scientist & AI Engineer, Wales"
+  description="Sadiq Balogun is a data scientist and AI engineer in Swansea, Wales, building machine learning systems, AI applications and data pipelines, each measured against a baseline."
+  ctaHref="#contact"
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+
+  <main class="container">
+
+    <!-- ─── HERO ─────────────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero-copy stack">
+        <p class="hero-role">Data Scientist &amp; AI Engineer <span class="muted">/ Swansea, Wales</span></p>
+        <h1 id="hero-h" class="display-xl">Building intelligent systems from complex data, with <em>results that matter</em>.</h1>
+        <p class="body-l">I design and develop machine learning systems, AI applications and data solutions that help businesses turn complex information into useful insights, automate processes and make better decisions.</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn--lg">Explore selected work <Icon name="arrow-right" size={16} class="arrow" /></a>
+          <a href="#contact" class="arrow-link">Discuss a project <Icon name="arrow-right" size={16} class="arrow" /></a>
+        </div>
+        <p class="hero-intro small muted">Currently a Data Scientist in Population Data Science at Swansea University. Every project on this site is measured against a simple baseline, so you can see what the model actually adds.</p>
+      </div>
+      <img src="/portrait.webp" alt="Sadiq Balogun" class="portrait" width="863" height="1099" fetchpriority="high" />
+    </section>
+
+
+    <!-- ─── EVIDENCE (verified figures only) ─────────────────── -->
+    <section class="proof reveal" aria-label="Results from selected projects">
+      <div>
+        <p class="proof-figure">{reduction}%</p>
+        <p class="small">lower forecast error than a same-hour-yesterday baseline</p>
+        <a href="#flagship" class="label">EV demand forecasting</a>
+      </div>
+      {sponsor && (
+        <div>
+          <p class="proof-figure">{Number(sponsor.data.metrics?.records).toLocaleString('en-GB')}</p>
+          <p class="small">sponsor licence records kept current by an automated pipeline</p>
+          <a href={sponsor.data.links.find((l) => l.label === 'Code')?.href} class="label" rel="noopener">UK Sponsor Licence Tracker</a>
+        </div>
+      )}
+      <div>
+        <p class="proof-figure proof-figure--text">Pre-registered</p>
+        <p class="small">evaluation: metrics and random seeds fixed in code before any results</p>
+        <a href="https://github.com/sa-diq/fpl-assistant" class="label" rel="noopener">FPL assistant, in progress</a>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ─────────────────────────────────────────── -->
+    <section id="services" class="home-section" aria-labelledby="services-h">
+      <div class="section-intro reveal">
+        <p class="label">01 / Services</p>
+        <h2 id="services-h" class="display-l">What I can help with</h2>
+        <p class="body-l">Four kinds of work, each backed by a project you can inspect. I start from the decision your data needs to support, then build the simplest system that can be shown to support it.</p>
+      </div>
+
+      <div class="services">
+        {services.map((s, i) => (
+          <article class="service reveal" aria-labelledby={`sv${i + 1}`}>
+            <div class="service-head">
+              <div class="mark"><Icon name={s.icon} size={26} /><p class="label">0{i + 1}</p></div>
+              <h3 id={`sv${i + 1}`} class="heading">{s.title}</h3>
+            </div>
+            <dl class="service-body">
+              <div><dt class="label">What I build</dt><dd>{s.build}</dd></div>
+              <div><dt class="label">The problem</dt><dd>{s.problem}</dd></div>
+              <div><dt class="label">Deliverables</dt><dd>{s.deliverables}</dd></div>
+              <p class="service-evidence"><span class="label">Evidence</span>
+                {s.evidence.map((e) => isExternal(e.href)
+                  ? <a href={e.href} class="u u--icon" rel="noopener">{e.label}<Icon name="arrow-up-right" size={16} class="arrow arrow--ext" /></a>
+                  : <a href={e.href} class="u">{e.label}</a>)}
+              </p>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- ─── FLAGSHIP ─────────────────────────────────────────── -->
+    <section id="flagship" class="home-section" aria-labelledby="flag-h">
+      <div class="section-intro reveal">
+        <p class="label label--dot"><span class="dot" aria-hidden="true"></span>02 / Flagship project</p>
+        <h2 id="flag-h" class="display-l">{flagship.data.title}</h2>
+        <p class="body-l">Charging demand spikes in the evening, and an operator who can see a spike coming can plan for it. This system turns raw station telemetry into an hourly, city-level demand forecast and serves it through an API.</p>
+      </div>
+
+      <div class="card panel flagship reveal">
+        <div class="flagship-main">
+          <figure class="stack" style="gap: 14px">
+            <p class="label label--icon label--ink"><Icon name="workflow" /><span>Pipeline</span></p>
+            <Flow label="Forecasting pipeline" steps={[
+              { label: 'Station telemetry, 1.3M readings', icon: 'database' },
+              { label: 'Features: cyclic time, 24h & 168h lags', icon: 'sliders-horizontal' },
+              { label: 'XGBoost, tuned with Optuna', icon: 'network', model: true },
+              { label: 'FastAPI service in Docker', icon: 'server' },
+            ]} />
+            <figcaption class="small muted">Every training run is logged in MLflow; tests run on each push through GitHub Actions.</figcaption>
+          </figure>
+
+          <figure class="stack" style="gap: 12px">
+            <div class="section-head" style="align-items: baseline">
+              <p class="label label--icon label--ink"><Icon name="chart-column" /><span>When demand peaks</span></p>
+              <ChartLegend />
+            </div>
+            <Chart>
+            <figcaption class="small muted">Share of charging ports in use, by hour of day. Real data from the project's public sample file: 11 Atlanta stations, 1–2 July 2025. Hover or tab through the bars for values.</figcaption>
+            </Chart>
+          </figure>
+        </div>
+
+        <div class="flagship-side">
+          <div class="stack" style="gap: 12px">
+            <p class="label label--icon label--ink"><Icon name="target" /><span>Evaluation</span></p>
+            <dl class="metrics">
+              <div><dt>Validation set</dt><dd>{m.validation}</dd></div>
+              <div><dt>Model RMSE</dt><dd>{m.rmse}</dd></div>
+              <div><dt>Baseline RMSE</dt><dd>{m.baseline_rmse}</dd></div>
+              <div><dt>Model MAE</dt><dd>{m.mae}</dd></div>
+              <div><dt>Error reduction</dt><dd>{reduction}%</dd></div>
+            </dl>
+          </div>
+
+          <div class="compare" aria-label="RMSE, lower is better">
+            <p class="small muted">RMSE, lower is better</p>
+            <div class="compare-row"><span>XGBoost</span><span class="compare-track"><span class="compare-fill compare-fill--model" style={`display:block; width: ${bar(m.rmse)}`}></span></span><span class="compare-val">{m.rmse}</span></div>
+            <div class="compare-row"><span>Baseline</span><span class="compare-track"><span class="compare-fill" style={`display:block; width: ${bar(m.baseline_rmse)}`}></span></span><span class="compare-val">{m.baseline_rmse}</span></div>
+            <p class="small muted">Baseline: predict the same hour yesterday, which a planner could do without any model.</p>
+          </div>
+
+          <div class="stack" style="gap: 8px">
+            <p class="label label--icon label--ink"><Icon name="git-fork" /><span>Technical decisions</span></p>
+            <ul class="decisions">
+              <li><strong>Split by time, not at random.</strong> Train July to October, validate November, test December, so no future data leaks into training.</li>
+              <li><strong>Lags on the stitched history.</strong> The 24-hour and 168-hour lags are computed before splitting, so the first day of each split still has them.</li>
+              <li><strong>Built to run, not just to train.</strong> The model is served by FastAPI in Docker, so it runs the same way anywhere.</li>
+            </ul>
+          </div>
+
+          <p class="limit-note"><Icon name="info" /><span><strong>Limitation.</strong> November was also used for early stopping, so {m.rmse} is probably slightly optimistic. The held-out December test set has not been scored yet.</span></p>
+
+          <div class="links-row">
+            <ArrowLink href={caseStudyHref(flagship)}>Read the case study</ArrowLink>
+            {code && <ArrowLink href={code.href}>Code on GitHub</ArrowLink>}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CASE STUDIES ─────────────────────────────────────── -->
+    <section id="work" class="home-section" aria-labelledby="work-h">
+      <div class="section-head reveal">
+        <div class="section-intro">
+          <p class="label">03 / Selected work</p>
+          <h2 id="work-h" class="display-l">Case studies</h2>
+        </div>
+        <ArrowLink href="/work/">View all work</ArrowLink>
+      </div>
+
+      <div class="grid grid--320">
+        {featured.map((project) => <ProjectCard project={project} />)}
+      </div>
+      <p class="small muted reveal">Work carried out inside the SAIL Databank is not shown on this site. The projects here are independent work on public or openly available data.</p>
+    </section>
+
+    <!-- ─── HOW I WORK ───────────────────────────────────────── -->
+    <section id="approach" class="home-section home-section--ruled" aria-labelledby="approach-h">
+      <div class="section-intro reveal">
+        <p class="label">04 / How I work</p>
+        <h2 id="approach-h" class="display-l">Evidence first, at every stage</h2>
+        <p class="body-l">A structured process that makes it clear, before anything is built, what the work has to achieve and how we will know it has.</p>
+      </div>
+      <ol class="process reveal">
+        {process.map((s, i) => (
+          <li><div class="mark"><Icon name={s.icon} size={26} /><p class="label">0{i + 1}</p></div><h3 class="heading">{s.title}</h3><p>{s.text}</p><p class="output">Output: {s.output}</p></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- ─── ABOUT & EXPERIENCE ───────────────────────────────── -->
+    <section id="about" class="home-section home-section--ruled" aria-labelledby="about-h">
+      <div class="about">
+        <div class="about-copy reveal">
+          <p class="label">05 / About</p>
+          <h2 id="about-h" class="display-l">About me</h2>
+          <p class="body-l">I'm a data scientist and AI engineer based in Swansea, Wales.</p>
+          <p>In my role in Population Data Science at Swansea University, I work with linked health and social care records inside the SAIL Databank trusted research environment. There, analysis is governed, outputs are checked before they leave, and methods have to stand up to scrutiny.</p>
+          <p>Outside that role I build end-to-end systems on public data: forecasting services, automated pipelines and LLM tools. I hold each one to the same standard: a clear baseline, an honest evaluation and stated limitations.</p>
+          <div class="distinction">
+            <p class="strong">Employment and independent work</p>
+            <p class="small muted">The experience listed here is my employed work. The services and projects on this site are independent of it and use only public or openly available data.</p>
+          </div>
+          {site.cv && <a href={site.cv} class="arrow-link"><Icon name="file-text" />Download CV (PDF)<Icon name="arrow-right" size={16} class="arrow" /></a>}
+        </div>
+
+        <div class="stack reveal" style="gap: 40px">
+          <div class="stack" style="gap: 8px">
+            <p class="label label--ink">Experience</p>
+            <ol class="timeline">
+              <li>
+                <p class="label when">June 2026 to present</p>
+                <div class="what stack">
+                  <h3 class="heading">Data Scientist, Population Data Science</h3>
+                  <p class="strong">Swansea University</p>
+                  <p class="muted">HDR UK Big Data for Complex Disease programme. Linked health and social care data in the SAIL Databank.</p>
+                </div>
+              </li>
+              <li>
+                <p class="label when">Previously</p>
+                <div class="what stack">
+                  <h3 class="heading">Leeds Institute for Data Analytics (LIDA)</h3>
+                  <p class="strong">University of Leeds</p>
+                  <p class="muted">Children's social care and net zero research. Built the Q-P Plot Digitiser with the School of Earth &amp; Environment.</p>
+                </div>
+              </li>
+              <li>
+                <p class="label when">Previously</p>
+                <div class="what stack">
+                  <h3 class="heading">Data Analyst</h3>
+                  <p class="strong">Hugo Technologies</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="stack" style="gap: 0">
+            <p class="label label--ink" style="margin-bottom: 8px">Tools I use</p>
+            <div class="skill-group"><p class="strong">Machine learning &amp; AI</p><div class="chips"><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Optuna</span><span class="chip">MLflow</span><span class="chip">LLM APIs</span><span class="chip">OpenCV</span></div></div>
+            <div class="skill-group"><p class="strong">Data engineering</p><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">SQL Server</span><span class="chip">Snowflake</span><span class="chip">Apache Spark</span><span class="chip">Airflow</span><span class="chip">GitHub Actions</span></div></div>
+            <div class="skill-group"><p class="strong">Deployment &amp; analytics</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">Google Cloud</span><span class="chip">Streamlit</span><span class="chip">Power BI</span><span class="chip">R</span></div></div>
+          </div>
+
+          <div class="two-col">
+            <div class="stack">
+              <p class="label label--ink" style="margin-bottom: 8px">Education</p>
+              <div class="record"><div><p class="strong">MSc Applied Data Science, Distinction</p><p class="muted">Teesside University</p></div></div>
+              <div class="record"><div><p class="strong">BSc Agricultural and Environmental Engineering</p><p class="muted">Obafemi Awolowo University</p></div></div>
+            </div>
+            <div class="stack">
+              <p class="label label--ink" style="margin-bottom: 8px">Certifications &amp; membership</p>
+              <div class="record"><div><p class="strong">AWS Certified Machine Learning Engineer, Associate</p><p class="muted">Amazon Web Services</p></div></div>
+              <div class="record"><div><p class="strong">Power BI Data Analyst Associate</p><p class="muted">Microsoft</p></div></div>
+              <div class="record"><div><p class="strong">British Computer Society (BCS)</p><p class="muted">Member</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ─── CONTACT ──────────────────────────────────────────── -->
+    <section id="contact" class="home-section" aria-labelledby="contact-h" style="padding-bottom: 96px">
+      <div class="closing reveal">
+        <div class="stack" style="gap: 20px">
+          <p class="label">06 / Contact</p>
+          <h2 id="contact-h" class="display-l">Have a problem that data or AI could help solve?</h2>
+          <p class="body-l">Whether you're exploring an AI application, looking to make better use of your data or considering a machine learning solution, I'd be interested in discussing the problem.</p>
+          <div class="hero-actions">
+            <a href={`mailto:${site.email}?subject=Project%20enquiry`} class="btn btn--lg">Email {site.email}<Icon name="arrow-right" size={16} class="arrow" /></a>
+          </div>
+        </div>
+        <div class="closing-links">
+          <a href={`mailto:${site.email}`}><span class="label label--icon"><Icon name="mail" /><span>Email</span></span><span>{site.email}</span></a>
+          <a href={site.linkedin} rel="noopener"><span class="label label--icon"><Icon name="linkedin" /><span>LinkedIn</span></span><span>linkedin.com/in/sadiq-balogun <Icon name="arrow-up-right" size={16} class="arrow arrow--ext" /></span></a>
+          <a href={site.github} rel="noopener"><span class="label label--icon"><Icon name="github" /><span>GitHub</span></span><span>github.com/sa-diq <Icon name="arrow-up-right" size={16} class="arrow arrow--ext" /></span></a>
+          <div><span class="label label--icon"><Icon name="map-pin" /><span>Based in</span></span><span>{site.location}</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

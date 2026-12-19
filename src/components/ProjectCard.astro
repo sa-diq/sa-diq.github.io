@@ -1,0 +1,39 @@
+---
+// Home page case-study card, built from a project file's "card" section.
+import ArrowLink from './ArrowLink.astro';
+import CategoryLabel from './CategoryLabel.astro';
+import Spark from './previews/Spark.astro';
+import Pipeline from './previews/Pipeline.astro';
+import QP from './previews/QP.astro';
+import { caseStudyHref, type Project } from '../lib/projects';
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const p = project.data;
+const c = p.card!;
+const Preview = { spark: Spark, pipeline: Pipeline, qp: QP }[c.preview];
+const headingId = `card-${project.id}`;
+const fields: [string, string][] = [
+  ['Business challenge', c.challenge],
+  ['Solution', c.solution],
+  ['Technical approach', c.approach],
+  ['Validation', c.validation],
+  ['Outcome', c.outcome],
+];
+// A project with a case study links to it; otherwise its own links (live app, code).
+const links = p.caseStudy ? [{ label: 'Read the case study', href: caseStudyHref(project) }] : p.links;
+---
+<article class="card case-card reveal" aria-labelledby={headingId}>
+  <div class="case-preview" aria-hidden="true"><Preview /></div>
+  <div class="case-content">
+    <CategoryLabel category={p.category} />
+    <h3 id={headingId} class="heading">{p.shortTitle ?? p.title}</h3>
+    <dl class="facts">
+      {fields.map(([k, v]) => <div><dt class="label">{k}</dt><dd>{v}</dd></div>)}
+      <div><dt class="label">Stack</dt><dd class="mono">{c.stack ?? p.stack.join(' · ')}</dd></div>
+    </dl>
+    <div class="links-row">
+      {links.map((l) => <ArrowLink href={l.href}>{l.label}</ArrowLink>)}
+    </div>
+  </div>
+</article>

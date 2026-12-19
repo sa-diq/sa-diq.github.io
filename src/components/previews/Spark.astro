@@ -1,0 +1,17 @@
+---
+// Card preview: hourly utilisation sparkline from src/data/ev-hourly.json.
+import data from '../../data/ev-hourly.json';
+const L = 16, R = 304, T = 24, B = 150, ymax = 0.5;
+const pts = data.hours.map((h, i) => `${(L + i * ((R - L) / (data.hours.length - 1))).toFixed(1)} ${(B - (h.utilisation / ymax) * (B - T)).toFixed(1)}`);
+const line = 'M' + pts.join(' L');
+const area = `${line} L${R} ${B} L${L} ${B} Z`;
+---
+<svg viewBox="0 0 320 180">
+  <line x1="16" x2="304" y1="150" y2="150" stroke="#DAD4C8" />
+  <line x1="16" x2="304" y1="87" y2="87" stroke="#DAD4C8" stroke-dasharray="2 4" />
+  <path d={area} fill="#C08A2E" fill-opacity="0.12" />
+  <path d={line} fill="none" stroke="#1C2A39" stroke-width="2" stroke-linejoin="round" />
+  <text x="16" y="172" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470">00:00</text>
+  <text x="304" y="172" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470" text-anchor="end">23:00</text>
+  <text x="16" y="16" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5A6470">PORTS IN USE, BY HOUR (SAMPLE)</text>
+</svg>

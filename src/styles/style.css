@@ -267,7 +267,8 @@ a:hover { color: var(--ink-muted); }
 .toc a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .cs-article { flex: 999 1 600px; min-width: 0; max-width: 780px; display: flex; flex-direction: column; gap: 64px; }
 .cs-article section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 24px; }
-.cs-article section.loose { gap: 20px; }
+.cs-article section.loose,
+.cs-article section:has(> .diagram, > .table-wrap > .table--metrics) { gap: 20px; } /* sections with a diagram or results table breathe a little more */
 .constraint { border-top: 1px solid var(--ink); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
 
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }

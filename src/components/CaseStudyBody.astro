@@ -1,0 +1,13 @@
+---
+// Wraps a rendered case study: numbers its "##" sections and builds the
+// "On this page" list from them.
+import { sectionise } from '../lib/sections';
+const { html, headings } = sectionise(await Astro.slots.render('default'));
+---
+<div class="cs-body">
+  <nav class="toc" aria-label="On this page">
+    <p class="label">On this page</p>
+    {headings.map((h, i) => <a href={`#${h.id}`}>{String(i + 1).padStart(2, '0')} {h.text}</a>)}
+  </nav>
+  <article class="cs-article" set:html={html} />
+</div>

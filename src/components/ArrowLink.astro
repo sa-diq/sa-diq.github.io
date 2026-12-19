@@ -1,0 +1,9 @@
+---
+// Underlined link with an arrow: → for pages on this site, ↗ for other sites.
+import Icon from './Icon.astro';
+import { isExternal } from '../lib/projects';
+interface Props { href: string; class?: string }
+const { href, class: cls = 'arrow-link' } = Astro.props;
+const ext = isExternal(href);
+---
+<a href={href} class={cls} rel={ext ? 'noopener' : undefined}><slot />{ext ? <Icon name="arrow-up-right" size={16} class="arrow arrow--ext" /> : <Icon name="arrow-right" size={16} class="arrow" />}</a>

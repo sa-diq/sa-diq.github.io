@@ -1,0 +1,15 @@
+---
+// A row of pipeline steps joined by arrows. Mark the model step with model: true.
+import Icon from './Icon.astro';
+interface Step { label: string; icon?: string; model?: boolean }
+interface Props { steps: Step[]; label?: string }
+const { steps, label = 'Pipeline' } = Astro.props;
+---
+<div class="flow" role="list" aria-label={label}>
+  {steps.map((s, i) => (
+    <>
+      {i > 0 && <svg class="flow-arrow" width="18" height="10" viewBox="0 0 18 10" aria-hidden="true"><path d="M0 5h15M11 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>}
+      <span class={s.model ? 'step step--model' : 'step'} role="listitem">{s.icon && <Icon name={s.icon} size={16} />}<span>{s.label}</span></span>
+    </>
+  ))}
+</div>

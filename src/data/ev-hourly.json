@@ -1,0 +1,127 @@
+{
+  "source": "ev-ml-project/data/sample_demand.parquet",
+  "description": "Share of charging ports in use by hour of day",
+  "sample": "11 Atlanta stations, 1-2 July 2025",
+  "hours": [
+    {
+      "hour": 0,
+      "utilisation": 0.085,
+      "readings": 44
+    },
+    {
+      "hour": 1,
+      "utilisation": 0.055,
+      "readings": 44
+    },
+    {
+      "hour": 2,
+      "utilisation": 0.0225,
+      "readings": 44
+    },
+    {
+      "hour": 3,
+      "utilisation": 0.015,
+      "readings": 44
+    },
+    {
+      "hour": 4,
+      "utilisation": 0.015,
+      "readings": 44
+    },
+    {
+      "hour": 5,
+      "utilisation": 0.035,
+      "readings": 44
+    },
+    {
+      "hour": 6,
+      "utilisation": 0.0825,
+      "readings": 44
+    },
+    {
+      "hour": 7,
+      "utilisation": 0.1675,
+      "readings": 44
+    },
+    {
+      "hour": 8,
+      "utilisation": 0.29,
+      "readings": 44
+    },
+    {
+      "hour": 9,
+      "utilisation": 0.3025,
+      "readings": 44
+    },
+    {
+      "hour": 10,
+      "utilisation": 0.335,
+      "readings": 44
+    },
+    {
+      "hour": 11,
+      "utilisation": 0.32,
+      "readings": 44
+    },
+    {
+      "hour": 12,
+      "utilisation": 0.355,
+      "readings": 44
+    },
+    {
+      "hour": 13,
+      "utilisation": 0.2775,
+      "readings": 44
+    },
+    {
+      "hour": 14,
+      "utilisation": 0.3425,
+      "readings": 44
+    },
+    {
+      "hour": 15,
+      "utilisation": 0.355,
+      "readings": 44
+    },
+    {
+      "hour": 16,
+      "utilisation": 0.395,
+      "readings": 44
+    },
+    {
+      "hour": 17,
+      "utilisation": 0.425,
+      "readings": 44
+    },
+    {
+      "hour": 18,
+      "utilisation": 0.425,
+      "readings": 44
+    },
+    {
+      "hour": 19,
+      "utilisation": 0.37,
+      "readings": 44
+    },
+    {
+      "hour": 20,
+      "utilisation": 0.305,
+      "readings": 44
+    },
+    {
+      "hour": 21,
+      "utilisation": 0.2653,
+      "readings": 32
+    },
+    {
+      "hour": 22,
+      "utilisation": 0.22,
+      "readings": 22
+    },
+    {
+      "hour": 23,
+      "utilisation": 0.16,
+      "readings": 22
+    }
+  ]
+}
