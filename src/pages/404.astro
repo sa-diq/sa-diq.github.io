@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+---
+<Base title="Page not found | Sadiq Balogun" description="This page does not exist." noindex>
+  <main class="container" style="padding-bottom: 96px">
+    <section class="page-intro stack" aria-labelledby="nf-h" style="max-width: 760px">
+      <p class="label">404</p>
+      <h1 id="nf-h" class="display-xl">This page doesn't exist</h1>
+      <p class="body-l">It may have moved, or the link may be mistyped.</p>
+      <div class="links-row">
+        <ArrowLink href="/">Go to the home page</ArrowLink>
+        <ArrowLink href="/work/">See all work</ArrowLink>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -11,8 +11,10 @@ interface Props {
   current?: 'work' | 'contact';
   /** The home page links to its own contact section; other pages go to /contact/. */
   ctaHref?: string;
+  /** Keep this page out of search results (used by the 404 page). */
+  noindex?: boolean;
 }
-const { title, description, current, ctaHref = '/contact/' } = Astro.props;
+const { title, description, current, ctaHref = '/contact/', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const nav = [
   { href: '/#services', label: 'Services' },
@@ -35,6 +37,7 @@ const nav = [
   <meta property="og:description" content={description} />
   <meta property="og:image" content={`${site.url}/portrait.webp`} />
   <meta name="twitter:card" content="summary" />
+  {noindex && <meta name="robots" content="noindex" />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
